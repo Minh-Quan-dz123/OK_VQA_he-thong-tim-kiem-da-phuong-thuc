@@ -1,0 +1,20 @@
+# Retrieval Service (chặng 4). Cài torch bản CPU TRƯỚC (xem hướng dẫn), rồi:
+#   pip install -r retrieval-service/requirements.txt
+#
+# FlagEmbedding và transformers PIN đúng bản đã dùng ở chặng 3, vì query_encoder.py
+# phải encode câu hỏi giống hệt cách đã encode Wikipedia.
+FlagEmbedding==1.4.2
+transformers==5.24.1
+python-dotenv
+numpy
+psycopg[binary]>=3.1
+qdrant-client>=1.10
+huggingface_hub
+pyserini
+# Server (dùng ở phần 2 của chặng 4)
+fastapi
+uvicorn[standard]
+python-multipart
+# Kiểm thử (httpx cần cho TestClient của FastAPI)
+pytest
+httpx

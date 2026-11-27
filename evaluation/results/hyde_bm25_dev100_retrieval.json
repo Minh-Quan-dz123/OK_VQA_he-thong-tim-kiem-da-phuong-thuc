@@ -1,0 +1,869 @@
+{
+  "summary": {
+    "n_questions": 100,
+    "n_skipped_yes_no_only": 0,
+    "n_missing_runs": 0,
+    "any": {
+      "n": 100,
+      "containment@1": 50.0,
+      "containment@3": 68.0,
+      "containment@5": 73.0,
+      "containment@10": 78.0,
+      "containment@20": 86.0,
+      "mrr@20": 59.47
+    },
+    "major": {
+      "n": 99,
+      "containment@1": 36.36,
+      "containment@3": 50.51,
+      "containment@5": 57.58,
+      "containment@10": 65.66,
+      "containment@20": 75.76,
+      "mrr@20": 45.18
+    }
+  },
+  "per_question": [
+    {
+      "question_id": 8825,
+      "question": "What does it take for a pet owner to bond with his dog?",
+      "n_passages": 20,
+      "rank_any": 5,
+      "rank_major": 5,
+      "has_major": true
+    },
+    {
+      "question_id": 53555,
+      "question": "What type of dog is this?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 86395,
+      "question": "What breed of horse is that?",
+      "n_passages": 20,
+      "rank_any": 5,
+      "rank_major": 5,
+      "has_major": true
+    },
+    {
+      "question_id": 174325,
+      "question": "What fruits do these animals eat?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": 3,
+      "has_major": true
+    },
+    {
+      "question_id": 183855,
+      "question": "How long does this animals teeth grow to be?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 278525,
+      "question": "What kind of herd appears in the picture?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 418955,
+      "question": "The fastest specimen of this animal set the world record at the belmont stakes what was his name?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": 3,
+      "has_major": true
+    },
+    {
+      "question_id": 732605,
+      "question": "What kind of animal pet is pictured?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 770275,
+      "question": "What type of dog breed is this?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 839795,
+      "question": "What do birds do in the winter?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 849565,
+      "question": "Is the animal on the beach male or female?",
+      "n_passages": 20,
+      "rank_any": 4,
+      "rank_major": 4,
+      "has_major": true
+    },
+    {
+      "question_id": 891015,
+      "question": "What is the traditional cheese made from this creatures milk?",
+      "n_passages": 20,
+      "rank_any": 2,
+      "rank_major": 3,
+      "has_major": true
+    },
+    {
+      "question_id": 938665,
+      "question": "What are newborns called?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": 3,
+      "has_major": true
+    },
+    {
+      "question_id": 1003375,
+      "question": "What kind of a horse is this?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": 5,
+      "has_major": true
+    },
+    {
+      "question_id": 1082235,
+      "question": "The pointy items on the top of this animal's head are called what?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 1096295,
+      "question": "How capable is the cat at using the device?",
+      "n_passages": 20,
+      "rank_any": 13,
+      "rank_major": 13,
+      "has_major": true
+    },
+    {
+      "question_id": 1123955,
+      "question": "Why might we suspect that this scene is nowhere in north america?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 2,
+      "has_major": true
+    },
+    {
+      "question_id": 1156815,
+      "question": "In which state is there a mountain named for these animals?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 5,
+      "has_major": true
+    },
+    {
+      "question_id": 1239165,
+      "question": "What is the scientific name for the animal shown?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 1297195,
+      "question": "What kind of bird is this?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 11,
+      "has_major": true
+    },
+    {
+      "question_id": 1855885,
+      "question": "What is this animal's primary mode of propulsion?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 1908065,
+      "question": "What kind of horse is that in the picture?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 2028275,
+      "question": "What likes honey and lives in the woods?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 2029315,
+      "question": "What species of bear is this?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 2078805,
+      "question": "Is the bigger animal more likely a mother or a father?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": 9,
+      "has_major": true
+    },
+    {
+      "question_id": 2171655,
+      "question": "What beer brand has these horses?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 2221455,
+      "question": "What is the latin name for this animal?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 2230045,
+      "question": "What animals are in this picture?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 2296585,
+      "question": "What kind of birds are these?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 2389945,
+      "question": "What type of dog is seen here?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 2581765,
+      "question": "What is the breed of this dog?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 2582895,
+      "question": "What do you feed these animals?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 2629795,
+      "question": "What item in the picture is purported to have a great memory?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 2643775,
+      "question": "What geologic process creates terrain of this type?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 2738855,
+      "question": "What's about to happen?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 2742865,
+      "question": "Which two continents are these animals native to?",
+      "n_passages": 20,
+      "rank_any": 5,
+      "rank_major": 10,
+      "has_major": true
+    },
+    {
+      "question_id": 2793415,
+      "question": "What is the lifespan of this animal?",
+      "n_passages": 20,
+      "rank_any": 2,
+      "rank_major": 2,
+      "has_major": true
+    },
+    {
+      "question_id": 2848885,
+      "question": "Name the place where this horse is running in this picture?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 3008815,
+      "question": "Why is this woman smiling?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 3075075,
+      "question": "What type of geese are these?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 17,
+      "has_major": true
+    },
+    {
+      "question_id": 3145375,
+      "question": "What substance is this animal trying to remove from her teeth?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": 3,
+      "has_major": true
+    },
+    {
+      "question_id": 3185945,
+      "question": "What command should i use to get this animal away from the tv?",
+      "n_passages": 20,
+      "rank_any": 2,
+      "rank_major": 2,
+      "has_major": true
+    },
+    {
+      "question_id": 3233685,
+      "question": "Which bird species has a deep red breast and resembles a finch?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 3301395,
+      "question": "What is considered to be the main predator for this animal?",
+      "n_passages": 20,
+      "rank_any": 2,
+      "rank_major": 2,
+      "has_major": true
+    },
+    {
+      "question_id": 3471115,
+      "question": "How much do all of these animals drink in a day?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 3478585,
+      "question": "Why are these animals in the field?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": 3,
+      "has_major": true
+    },
+    {
+      "question_id": 3481805,
+      "question": "What type of cows are pictured here?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 3530005,
+      "question": "How far off the ground is this animals kneecaps?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 3665775,
+      "question": "What pattern is shown in this picture?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 3669755,
+      "question": "What animal is in this picture?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 12,
+      "has_major": true
+    },
+    {
+      "question_id": 3691805,
+      "question": "What type of elephants are these?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 3712585,
+      "question": "Where is the rest of the stuff?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 3743726,
+      "question": "Where can i buy bags like this dog is wearing?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 3769075,
+      "question": "Who is being fed here?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 3851305,
+      "question": "What materials were used to make the rope?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 2,
+      "has_major": true
+    },
+    {
+      "question_id": 3952685,
+      "question": "What is the gestation period of a pachyderm?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 4012325,
+      "question": "What color would the eyes likely show as if using a flash to take a picture?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 4014345,
+      "question": "What song does this make?",
+      "n_passages": 20,
+      "rank_any": 12,
+      "rank_major": 12,
+      "has_major": true
+    },
+    {
+      "question_id": 4048125,
+      "question": "Is the canine domestic or wild?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 4107545,
+      "question": "How many do you think it is?",
+      "n_passages": 20,
+      "rank_any": 15,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 4114755,
+      "question": "What should be done if this animal is encountered?",
+      "n_passages": 20,
+      "rank_any": 9,
+      "rank_major": 9,
+      "has_major": true
+    },
+    {
+      "question_id": 4207545,
+      "question": "How long does the babies of this animal stay with its parents?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 4213895,
+      "question": "Is this a real or a manufactured giraffe?",
+      "n_passages": 20,
+      "rank_any": 14,
+      "rank_major": 14,
+      "has_major": true
+    },
+    {
+      "question_id": 4243265,
+      "question": "What is the name of the winter behavior engaged in by the animal in the photo?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 4315695,
+      "question": "How many of this type of animal typically live together?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 13,
+      "has_major": true
+    },
+    {
+      "question_id": 4315985,
+      "question": "This animal has what kind of feet?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 4384795,
+      "question": "What color tongues do these animals have?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": 3,
+      "has_major": true
+    },
+    {
+      "question_id": 4403115,
+      "question": "Where is this?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": 10,
+      "has_major": true
+    },
+    {
+      "question_id": 4416525,
+      "question": "What is this dog doing?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 3,
+      "has_major": true
+    },
+    {
+      "question_id": 4444645,
+      "question": "What does the diet of this animal consist of?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 4,
+      "has_major": true
+    },
+    {
+      "question_id": 4497275,
+      "question": "What species of bird is this?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 4505515,
+      "question": "How tall are these giraffes?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 4505925,
+      "question": "What is around the horses neck?",
+      "n_passages": 20,
+      "rank_any": 2,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 4535175,
+      "question": "Would the animals in the picture be considered african or indian elephants?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 4580835,
+      "question": "What brain parasite often affects owners of this animal?",
+      "n_passages": 20,
+      "rank_any": 8,
+      "rank_major": 8,
+      "has_major": true
+    },
+    {
+      "question_id": 4587055,
+      "question": "This animal is most common in which continent?",
+      "n_passages": 20,
+      "rank_any": 2,
+      "rank_major": 7,
+      "has_major": true
+    },
+    {
+      "question_id": 4673335,
+      "question": "What cartoon does that animal remind you of?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 4744535,
+      "question": "What country is this?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 4763475,
+      "question": "What type of bird is this?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 4772305,
+      "question": "What genus is this animal?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 4842875,
+      "question": "Why are the animals here?",
+      "n_passages": 20,
+      "rank_any": 9,
+      "rank_major": 9,
+      "has_major": true
+    },
+    {
+      "question_id": 4857705,
+      "question": "Is the elephants in a river or pond?",
+      "n_passages": 20,
+      "rank_any": 13,
+      "rank_major": 13,
+      "has_major": true
+    },
+    {
+      "question_id": 4874895,
+      "question": "This animal is grazing in the area known as what?",
+      "n_passages": 20,
+      "rank_any": 7,
+      "rank_major": 17,
+      "has_major": true
+    },
+    {
+      "question_id": 4899425,
+      "question": "What type of birds are these?",
+      "n_passages": 20,
+      "rank_any": 11,
+      "rank_major": 11,
+      "has_major": true
+    },
+    {
+      "question_id": 4946785,
+      "question": "What is the rope attached to the dog called?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 4997385,
+      "question": "Why is one animal smaller?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 5022845,
+      "question": "What information is most likley on the blue tag?",
+      "n_passages": 20,
+      "rank_any": 2,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 5044545,
+      "question": "How long does this animal live?",
+      "n_passages": 20,
+      "rank_any": 20,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 5162635,
+      "question": "Name the pattern of design shown in this picture?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 5171385,
+      "question": "What is the purpose of this fence?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": null,
+      "has_major": false
+    },
+    {
+      "question_id": 5295325,
+      "question": "What is the giraffe on the ground doing?",
+      "n_passages": 20,
+      "rank_any": 9,
+      "rank_major": 9,
+      "has_major": true
+    },
+    {
+      "question_id": 5298235,
+      "question": "Horses typically eat what types of fruits?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 5415705,
+      "question": "What sort of material is gathered from this animal?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    },
+    {
+      "question_id": 5474985,
+      "question": "What is the elephant avoiding stepping on?",
+      "n_passages": 20,
+      "rank_any": 4,
+      "rank_major": 4,
+      "has_major": true
+    },
+    {
+      "question_id": 5485655,
+      "question": "Is this in a zoo or in the wild?",
+      "n_passages": 20,
+      "rank_any": 3,
+      "rank_major": 3,
+      "has_major": true
+    },
+    {
+      "question_id": 5530385,
+      "question": "What zoo is this?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 5598655,
+      "question": "In what year was this photo taken?",
+      "n_passages": 20,
+      "rank_any": null,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 5667655,
+      "question": "How many of this animal are in the us?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 5682375,
+      "question": "Why do giraffes have long neck and tall body?",
+      "n_passages": 20,
+      "rank_any": 11,
+      "rank_major": null,
+      "has_major": true
+    },
+    {
+      "question_id": 5682495,
+      "question": "In which location are the animals grazing?",
+      "n_passages": 20,
+      "rank_any": 1,
+      "rank_major": 1,
+      "has_major": true
+    }
+  ],
+  "by_question_type_major@5": {
+    "what / which (khác)": {
+      "n": 42,
+      "containment@5": 69.0
+    },
+    "what type/kind/breed": {
+      "n": 17,
+      "containment@5": 64.7
+    },
+    "khác": {
+      "n": 12,
+      "containment@5": 58.3
+    },
+    "có/không (is, are, does, can...)": {
+      "n": 7,
+      "containment@5": 57.1
+    },
+    "why": {
+      "n": 6,
+      "containment@5": 50.0
+    },
+    "how long / how old / how fast...": {
+      "n": 5,
+      "containment@5": 0.0
+    },
+    "how many / how much": {
+      "n": 4,
+      "containment@5": 0.0
+    },
+    "where": {
+      "n": 3,
+      "containment@5": 0.0
+    },
+    "what color": {
+      "n": 2,
+      "containment@5": 100.0
+    },
+    "who / whose": {
+      "n": 1,
+      "containment@5": 100.0
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "train": {
+    "images": {
+      "questions": 1355,
+      "unique_images": 1353,
+      "missing_images": 0,
+      "images_with_multiple_questions": 2,
+      "example_multi": {
+        "318924": 2,
+        "526713": 2
+      }
+    },
+    "answer_source": {
+      "counts": {
+        "both_forms_identical": 907,
+        "matches_answer": 448
+      },
+      "examples_where_forms_differ": [
+        {
+          "question": "What toy store used a mascot similar to these animals for many years?",
+          "answer": [
+            "toy r us",
+            "toy r us",
+            "toy r us"
+          ],
+          "raw_answer": [
+            "toys r us",
+            "toys r us",
+            "toys r us"
+          ]
+        },
+        {
+          "question": "What are those giraffes eating?",
+          "answer": [
+            "grain",
+            "grain",
+            "grain"
+          ],
+          "raw_answer": [
+            "grain",
+            "grain",
+            "grain"
+          ]
+        },
+        {
+          "question": "The feet of animals like these are called what?",
+          "answer": [
+            "paw",
+            "paw",
+            "paw"
+          ],
+          "raw_answer": [
+            "paws",
+            "paws",
+            "paws"
+          ]
+        }
+      ]
+    },
+    "plant_like_questions": {
+      "count": 28,
+      "examples": [
+        "What is used to help the green plant grow? -> fertilizer",
+        "What breed of tree is growing outside the window? -> willow",
+        "How healthy is the grass in this photo? -> very healthy",
+        "Why are the leaves not green? -> autumn",
+        "What type of trees are in this picture? -> deciduous",
+        "What are these zebras doing in the grass? -> fight",
+        "What fruits do these animals eat? -> apple",
+        "What type of flowers are in this photo? -> lily"
+      ]
+    },
+    "answers": {
+      "upper_bound_vqa_accuracy": 99.66,
+      "questions_with_full_agreement_10_of_10": 165,
+      "questions_where_top_answer_has_lt_3_votes": 14,
+      "avg_distinct_answers_per_question": 2.98,
+      "avg_answer_words": 1.26,
+      "most_common_answers": [
+        [
+          "pigeon",
+          76
+        ],
+        [
+          "elephant",
+          76
+        ],
+        [
+          "cow",
+          76
+        ],
+        [
+          "sheep",
+          74
+        ],
+        [
+          "duck",
+          72
+        ],
+        [
+          "lion",
+          70
+        ],
+        [
+          "herd",
+          68
+        ],
+        [
+          "zebra",
+          66
+        ],
+        [
+          "brown",
+          64
+        ],
+        [
+          "cat",
+          64
+        ],
+        [
+          "sparrow",
+          62
+        ],
+        [
+          "grass",
+          62
+        ],
+        [
+          "horse",
+          60
+        ],
+        [
+          "bird",
+          60
+        ],
+        [
+          "giraffe",
+          60
+        ]
+      ]
+    }
+  },
+  "val": {
+    "images": {
+      "questions": 787,
+      "unique_images": 785,
+      "missing_images": 0,
+      "images_with_multiple_questions": 2,
+      "example_multi": {
+        "84643": 2,
+        "558253": 2
+      }
+    },
+    "answer_source": {
+      "counts": {
+        "both_forms_identical": 532,
+        "matches_answer": 255
+      },
+      "examples_where_forms_differ": [
+        {
+          "question": "What do teenage pranksters do to this animal?",
+          "answer": [
+            "tip",
+            "tip",
+            "tip"
+          ],
+          "raw_answer": [
+            "tip",
+            "tip",
+            "tip"
+          ]
+        },
+        {
+          "question": "What are the white objects on this animals head called?",
+          "answer": [
+            "horn",
+            "horn",
+            "horn"
+          ],
+          "raw_answer": [
+            "horns",
+            "horns",
+            "horns"
+          ]
+        },
+        {
+          "question": "Are these animals mammals or insects?",
+          "answer": [
+            "mammal",
+            "mammal",
+            "mammal"
+          ],
+          "raw_answer": [
+            "mammals",
+            "mammals",
+            "mammals"
+          ]
+        }
+      ]
+    },
+    "plant_like_questions": {
+      "count": 11,
+      "examples": [
+        "What plant is near the zebra? -> tree",
+        "In an area like this what sort of animals might be seen in the trees? -> monkey",
+        "What type of tree is this? -> willow",
+        "How long will those flowers live in that vase? -> 5 days",
+        "What health benefits do horses get from eating grass? -> nutrition",
+        "What type of plant is the one on the most right? -> tree",
+        "How long do trees like this live? -> 100 years",
+        "What kind of tree is this? -> fruit"
+      ]
+    },
+    "answers": {
+      "upper_bound_vqa_accuracy": 99.83,
+      "questions_with_full_agreement_10_of_10": 94,
+      "questions_where_top_answer_has_lt_3_votes": 4,
+      "avg_distinct_answers_per_question": 2.97,
+      "avg_answer_words": 1.24,
+      "most_common_answers": [
+        [
+          "cat",
+          76
+        ],
+        [
+          "africa",
+          64
+        ],
+        [
+          "seagull",
+          56
+        ],
+        [
+          "grass",
+          54
+        ],
+        [
+          "fish",
+          50
+        ],
+        [
+          "ivory",
+          46
+        ],
+        [
+          "tusk",
+          44
+        ],
+        [
+          "leash",
+          44
+        ],
+        [
+          "zoo",
+          44
+        ],
+        [
+          "lion",
+          44
+        ],
+        [
+          "sheep",
+          42
+        ],
+        [
+          "beef",
+          42
+        ],
+        [
+          "calico",
+          40
+        ],
+        [
+          "zebra",
+          40
+        ],
+        [
+          "giraffe",
+          40
+        ]
+      ]
+    }
+  },
+  "train_val_overlap_question_ids": 0,
+  "errors": [
+    "[train] question_id 1642875 có đáp án rỗng/không phải chuỗi"
+  ]
+}

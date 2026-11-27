@@ -1,0 +1,183 @@
+{
+  "definitions": {
+    "correct": "acc_official >= 0.5",
+    "long_answer": "raw_output >= 4 từ"
+  },
+  "experiments": {
+    "base2": {
+      "n": 787,
+      "acc_official": 32.35,
+      "base1_acc_official": 60.69,
+      "transitions": {
+        "dung_dung": 253,
+        "dung_sai": 267,
+        "sai_dung": 26,
+        "sai_sai": 241
+      },
+      "long_answers": {
+        "n": 135,
+        "rate": 17.15,
+        "acc_long": 0.0,
+        "acc_short": 39.05
+      },
+      "by_retrieval": {
+        "co_dap_an": {
+          "n": 212,
+          "acc_exp": 47.92,
+          "acc_base1": 68.21,
+          "delta": -20.29
+        },
+        "khong_dap_an": {
+          "n": 571,
+          "acc_exp": 26.69,
+          "acc_base1": 58.11,
+          "delta": -31.42
+        }
+      },
+      "fooled_by_context": {
+        "n": 146,
+        "rate_of_base1_correct": 28.08
+      }
+    },
+    "base3": {
+      "n": 787,
+      "acc_official": 26.56,
+      "base1_acc_official": 60.69,
+      "transitions": {
+        "dung_dung": 205,
+        "dung_sai": 315,
+        "sai_dung": 26,
+        "sai_sai": 241
+      },
+      "long_answers": {
+        "n": 129,
+        "rate": 16.39,
+        "acc_long": 0.0,
+        "acc_short": 31.76
+      },
+      "by_retrieval": {
+        "co_dap_an": {
+          "n": 310,
+          "acc_exp": 38.06,
+          "acc_base1": 65.81,
+          "delta": -27.75
+        },
+        "khong_dap_an": {
+          "n": 473,
+          "acc_exp": 19.24,
+          "acc_base1": 57.59,
+          "delta": -38.35
+        }
+      },
+      "fooled_by_context": {
+        "n": 212,
+        "rate_of_base1_correct": 40.77
+      }
+    },
+    "base4": {
+      "n": 787,
+      "acc_official": 26.05,
+      "base1_acc_official": 60.69,
+      "transitions": {
+        "dung_dung": 199,
+        "dung_sai": 321,
+        "sai_dung": 24,
+        "sai_sai": 243
+      },
+      "long_answers": {
+        "n": 124,
+        "rate": 15.76,
+        "acc_long": 0.0,
+        "acc_short": 30.92
+      },
+      "by_retrieval": {
+        "co_dap_an": {
+          "n": 299,
+          "acc_exp": 38.19,
+          "acc_base1": 66.62,
+          "delta": -28.43
+        },
+        "khong_dap_an": {
+          "n": 484,
+          "acc_exp": 18.76,
+          "acc_base1": 57.27,
+          "delta": -38.51
+        }
+      },
+      "fooled_by_context": {
+        "n": 218,
+        "rate_of_base1_correct": 41.92
+      }
+    },
+    "adv1": {
+      "n": 787,
+      "acc_official": 37.46,
+      "base1_acc_official": 60.69,
+      "transitions": {
+        "dung_dung": 288,
+        "dung_sai": 232,
+        "sai_dung": 36,
+        "sai_sai": 231
+      },
+      "long_answers": {
+        "n": 105,
+        "rate": 13.34,
+        "acc_long": 0.0,
+        "acc_short": 43.23
+      },
+      "by_retrieval": {
+        "co_dap_an": {
+          "n": 454,
+          "acc_exp": 50.84,
+          "acc_base1": 72.07,
+          "delta": -21.23
+        },
+        "khong_dap_an": {
+          "n": 329,
+          "acc_exp": 19.45,
+          "acc_base1": 45.35,
+          "delta": -25.9
+        }
+      },
+      "fooled_by_context": {
+        "n": 153,
+        "rate_of_base1_correct": 29.42
+      }
+    },
+    "adv2": {
+      "n": 787,
+      "acc_official": 38.32,
+      "base1_acc_official": 60.69,
+      "transitions": {
+        "dung_dung": 303,
+        "dung_sai": 217,
+        "sai_dung": 37,
+        "sai_sai": 230
+      },
+      "long_answers": {
+        "n": 98,
+        "rate": 12.45,
+        "acc_long": 0.0,
+        "acc_short": 43.77
+      },
+      "by_retrieval": {
+        "co_dap_an": {
+          "n": 418,
+          "acc_exp": 51.96,
+          "acc_base1": 72.73,
+          "delta": -20.77
+        },
+        "khong_dap_an": {
+          "n": 365,
+          "acc_exp": 23.12,
+          "acc_base1": 47.23,
+          "delta": -24.11
+        }
+      },
+      "fooled_by_context": {
+        "n": 140,
+        "rate_of_base1_correct": 26.92
+      }
+    }
+  }
+}

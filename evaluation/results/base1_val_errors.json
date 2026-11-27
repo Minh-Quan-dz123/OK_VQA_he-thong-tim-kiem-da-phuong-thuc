@@ -1,0 +1,411 @@
+{
+  "groups": {
+    "dung_han": {
+      "n": 414,
+      "pct_questions": 52.6,
+      "points_lost": 0.0
+    },
+    "mot_phan": {
+      "n": 106,
+      "pct_questions": 13.5,
+      "points_lost": 5.39
+    },
+    "sai:khac_khoang_trang": {
+      "n": 2,
+      "pct_questions": 0.3,
+      "points_lost": 0.25
+    },
+    "sai:dai_hon": {
+      "n": 20,
+      "pct_questions": 2.5,
+      "points_lost": 2.54
+    },
+    "sai:ngan_hon": {
+      "n": 14,
+      "pct_questions": 1.8,
+      "points_lost": 1.78
+    },
+    "sai:chung_tu": {
+      "n": 29,
+      "pct_questions": 3.7,
+      "points_lost": 3.68
+    },
+    "sai:sai_han": {
+      "n": 202,
+      "pct_questions": 25.7,
+      "points_lost": 25.67
+    },
+    "sai:rong": {
+      "n": 0,
+      "pct_questions": 0.0,
+      "points_lost": 0.0
+    }
+  },
+  "question_types": {
+    "what / which (khác)": {
+      "n": 350,
+      "vqa_accuracy_official": 60.51
+    },
+    "what type/kind/breed": {
+      "n": 196,
+      "vqa_accuracy_official": 59.8
+    },
+    "khác": {
+      "n": 85,
+      "vqa_accuracy_official": 64.0
+    },
+    "có/không (is, are, does, can...)": {
+      "n": 42,
+      "vqa_accuracy_official": 84.76
+    },
+    "how long / how old / how fast...": {
+      "n": 30,
+      "vqa_accuracy_official": 37.33
+    },
+    "where": {
+      "n": 30,
+      "vqa_accuracy_official": 72.67
+    },
+    "why": {
+      "n": 27,
+      "vqa_accuracy_official": 51.11
+    },
+    "how many / how much": {
+      "n": 14,
+      "vqa_accuracy_official": 37.14
+    },
+    "when / what time / what year": {
+      "n": 7,
+      "vqa_accuracy_official": 51.43
+    },
+    "who / whose": {
+      "n": 5,
+      "vqa_accuracy_official": 40.0
+    },
+    "what color": {
+      "n": 1,
+      "vqa_accuracy_official": 100.0
+    }
+  },
+  "examples": {
+    "mot_phan": [
+      {
+        "question": "What clothing are made form these animals shown?",
+        "prediction": "wool",
+        "answers": [
+          "sweater",
+          "coat",
+          "cardigan",
+          "wool"
+        ]
+      },
+      {
+        "question": "Where might this picture have been taken?",
+        "prediction": "zoo",
+        "answers": [
+          "safari",
+          "africa",
+          "zoo"
+        ]
+      },
+      {
+        "question": "What breed it this cat?",
+        "prediction": "tabby",
+        "answers": [
+          "calico",
+          "tabby",
+          "siamese",
+          "american wirehair"
+        ]
+      },
+      {
+        "question": "Where can you purchase this animal?",
+        "prediction": "pet store",
+        "answers": [
+          "shelter",
+          "kennel",
+          "pet store",
+          "pet shop"
+        ]
+      },
+      {
+        "question": "What type of dog is this?",
+        "prediction": "retriever",
+        "answers": [
+          "hound",
+          "mixed",
+          "retriever",
+          "labrador"
+        ]
+      },
+      {
+        "question": "What food do these animals eat?",
+        "prediction": "cat food",
+        "answers": [
+          "mice",
+          "fish",
+          "cat food"
+        ]
+      }
+    ],
+    "sai:khac_khoang_trang": [
+      {
+        "question": "What is this mirror called on a car?",
+        "prediction": "sideview",
+        "answers": [
+          "side mirror",
+          "side view",
+          "side"
+        ]
+      },
+      {
+        "question": "What kind of birds are these?",
+        "prediction": "seagulls",
+        "answers": [
+          "seagull",
+          "tern",
+          "sea gull",
+          "gull"
+        ]
+      }
+    ],
+    "sai:dai_hon": [
+      {
+        "question": "What do you do if you encounter this animal?",
+        "prediction": "run away",
+        "answers": [
+          "stay still",
+          "run",
+          "play dead"
+        ]
+      },
+      {
+        "question": "How can be wool of sheep be used?",
+        "prediction": "knit sweater",
+        "answers": [
+          "cloth",
+          "sweater",
+          "knit",
+          "carded"
+        ]
+      },
+      {
+        "question": "Name the family or the bread of dog shown in this picture?",
+        "prediction": "cavalier king charles spaniel",
+        "answers": [
+          "spaniel",
+          "cocker spaniel",
+          "poodle"
+        ]
+      },
+      {
+        "question": "What is this dog laying on?",
+        "prediction": "turtle pillow",
+        "answers": [
+          "bed",
+          "turtle",
+          "stuffed turtle",
+          "dogbed"
+        ]
+      },
+      {
+        "question": "What did the animal just finishing doing?",
+        "prediction": "eat fish",
+        "answers": [
+          "catch fish",
+          "hunt",
+          "catch food",
+          "fish"
+        ]
+      },
+      {
+        "question": "Name the material used to make this cap weared by the cat?",
+        "prediction": "aluminum foil",
+        "answers": [
+          "foil",
+          "aluminum",
+          "metal foil"
+        ]
+      }
+    ],
+    "sai:ngan_hon": [
+      {
+        "question": "What type of horses are being ridin?",
+        "prediction": "race",
+        "answers": [
+          "race horse",
+          "mustang",
+          "quarter"
+        ]
+      },
+      {
+        "question": "Name the place where this bear is seen in this picture?",
+        "prediction": "lake",
+        "answers": [
+          "alaska",
+          "by lake",
+          "wood",
+          "zoo"
+        ]
+      },
+      {
+        "question": "What is the name of the flowering tree?",
+        "prediction": "cherry",
+        "answers": [
+          "cherry blossom",
+          "blossom",
+          "japanese maple",
+          "cherry tree"
+        ]
+      },
+      {
+        "question": "Who take care of the elephant?",
+        "prediction": "keeper",
+        "answers": [
+          "zookeeper",
+          "person",
+          "zoo keeper",
+          "staffer"
+        ]
+      },
+      {
+        "question": "What kind of bear is this?",
+        "prediction": "black",
+        "answers": [
+          "brown",
+          "grizzly",
+          "brown bear",
+          "black bear"
+        ]
+      },
+      {
+        "question": "Where is this photo taken?",
+        "prediction": "farm",
+        "answers": [
+          "garden",
+          "on farm",
+          "outside"
+        ]
+      }
+    ],
+    "sai:chung_tu": [
+      {
+        "question": "How long is this animals tongue on average?",
+        "prediction": "12 inches",
+        "answers": [
+          "20 inches",
+          "10 inches",
+          "10 feet",
+          "long"
+        ]
+      },
+      {
+        "question": "How long do these animals live?",
+        "prediction": "10 years",
+        "answers": [
+          "15 years",
+          "18 years",
+          "fifteen year",
+          "20 years"
+        ]
+      },
+      {
+        "question": "How long does this animal typically live?",
+        "prediction": "12 years",
+        "answers": [
+          "15 years",
+          "18 years",
+          "12 15 years",
+          "15"
+        ]
+      },
+      {
+        "question": "What are the average height of these animals?",
+        "prediction": "15 feet",
+        "answers": [
+          "18 feet",
+          "9 feet",
+          "20ft",
+          "16 feet"
+        ]
+      },
+      {
+        "question": "What is the average lifespan of this animal?",
+        "prediction": "60 years",
+        "answers": [
+          "70 years",
+          "40",
+          "60 70 years",
+          "50yrs"
+        ]
+      },
+      {
+        "question": "Why are all these eleiphants huddled together?",
+        "prediction": "to stay warm",
+        "answers": [
+          "herded",
+          "herd",
+          "to feed",
+          "drink water",
+          "to console each other"
+        ]
+      }
+    ],
+    "sai:sai_han": [
+      {
+        "question": "What kind of birds are those?",
+        "prediction": "finch",
+        "answers": [
+          "robin",
+          "cedar waxwing",
+          "cardinal",
+          "sparrow"
+        ]
+      },
+      {
+        "question": "What breed is this?",
+        "prediction": "collie",
+        "answers": [
+          "husky",
+          "lab",
+          "mixed"
+        ]
+      },
+      {
+        "question": "What is the giraffe drinking from?",
+        "prediction": "pond",
+        "answers": [
+          "puddle",
+          "river"
+        ]
+      },
+      {
+        "question": "What breed of dog is this?",
+        "prediction": "terrier",
+        "answers": [
+          "australian cattle dog",
+          "hound",
+          "shepherd",
+          "mutt"
+        ]
+      },
+      {
+        "question": "What is one of the most famous companies to rescue these animals?",
+        "prediction": "noah's ark",
+        "answers": [
+          "peta",
+          "red cross",
+          "aspca"
+        ]
+      },
+      {
+        "question": "What are these animals participating in?",
+        "prediction": "race",
+        "answers": [
+          "rodeo",
+          "show"
+        ]
+      }
+    ]
+  }
+}

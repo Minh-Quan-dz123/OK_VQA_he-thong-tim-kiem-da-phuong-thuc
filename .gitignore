@@ -1,0 +1,20 @@
+@'
+# du lieu
+data/raw/
+data/processed/
+data/indexes/
+data/cache/
+data/kaggle/
+
+# moi truong
+**/.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+# model
+**/models/
+*.safetensors
+*.bin
+*.zip
+'@ | Set-Content -Path .gitignore -Encoding utf8
