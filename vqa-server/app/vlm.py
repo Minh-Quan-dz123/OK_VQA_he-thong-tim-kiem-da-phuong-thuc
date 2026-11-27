@@ -22,12 +22,54 @@ Greedy decoding (do_sample=False): mỗi bước chọn token xác suất cao nh
 """
 from __future__ import annotations
 
+import math
 import time
 from pathlib import Path
 
 from PIL import Image
 
 from .config import VLMSettings
+
+
+def answer_confidence(step_logits, new_tokens, stop_ids: set[int]) -> dict:
+    """Đo độ TỰ TIN của model với câu trả lời vừa sinh (chặng 8).
+
+    Ý tưởng: ở mỗi bước sinh, model cho một phân phối xác suất trên toàn bộ từ vựng.
+    Greedy chọn token xác suất cao nhất. Nếu token đó có xác suất 0,95 thì model rất chắc;
+    nếu chỉ 0,30 (phân vân giữa "collie", "sheepdog", "border") thì model không chắc.
+
+    Dùng để làm gì? Chặng 7 cho thấy context làm hỏng nhiều câu Base 1 vốn đúng. Nếu Base 1
+    tự tin cao thì nên GIỮ đáp án Base 1; chỉ khi Base 1 không chắc mới nhờ tới context
+    (adaptive retrieval). Ngưỡng tự tin được chọn trên dev100, rồi áp dụng cho val.
+
+    Tham số:
+        step_logits : list/tuple các tensor [1, vocab], một tensor cho mỗi token đã sinh
+                      (out.logits hoặc out.scores của model.generate)
+        new_tokens  : tensor 1 chiều, các token model đã sinh (đã bỏ phần prompt)
+        stop_ids    : tập id token kết thúc (<|im_end|>, <|endoftext|>...): dừng đếm tại đây,
+                      vì xác suất của token kết thúc không nói gì về NỘI DUNG câu trả lời
+
+    Trả về:
+        answer_logprob_mean : trung bình log-xác-suất các token của câu trả lời (≤ 0; càng gần 0 càng chắc)
+        answer_prob_first   : xác suất của token ĐẦU TIÊN (thường quyết định đáp án là gì), 0..1
+        n_answer_tokens     : số token được tính (không tính token kết thúc)
+    Câu trả lời rỗng (model sinh ngay token kết thúc) thì trả về None cho hai chỉ số đầu.
+    """
+    import torch
+
+    logprobs = []
+    for i, tok in enumerate(new_tokens.tolist()):
+        if tok in stop_ids or i >= len(step_logits):
+            break
+        # float(): logits trên GPU là float16; đổi sang float32 trước khi tính log_softmax
+        # để tránh sai số làm tròn khi xác suất rất nhỏ
+        lp = torch.log_softmax(step_logits[i][0].float(), dim=-1)[tok]
+        logprobs.append(float(lp))
+    if not logprobs:
+        return {"answer_logprob_mean": None, "answer_prob_first": None, "n_answer_tokens": 0}
+    return {"answer_logprob_mean": round(sum(logprobs) / len(logprobs), 5),
+            "answer_prob_first": round(math.exp(logprobs[0]), 5),
+            "n_answer_tokens": len(logprobs)}
 
 
 class QwenVLM:
@@ -77,6 +119,46 @@ class QwenVLM:
         self.input_device = self.model.device
         self.model.eval()   # chế độ suy luận: tắt dropout, kết quả ổn định
         self.image_token_id = getattr(self.model.config, "image_token_id", None)
+        self.stop_ids = self._collect_stop_ids()
+
+    def _collect_stop_ids(self) -> set[int]:
+        """Gom mọi id token kết thúc mà model có thể dùng để dừng câu trả lời.
+
+        eos_token_id trong generation_config có thể là MỘT số hoặc một LIST (Qwen dùng cả
+        <|im_end|> lẫn <|endoftext|>), nên chuẩn hóa về một tập hợp. Thêm pad_token_id vì
+        sau khi dừng, generate có thể đệm token pad vào cuối.
+        """
+        ids = set()
+        gen_cfg = getattr(self.model, "generation_config", None)
+        tok = getattr(self.processor, "tokenizer", None)
+        for value in (getattr(gen_cfg, "eos_token_id", None), getattr(gen_cfg, "pad_token_id", None),
+                      getattr(tok, "eos_token_id", None), getattr(tok, "pad_token_id", None)):
+            if isinstance(value, int):
+                ids.add(value)
+            elif isinstance(value, (list, tuple)):
+                ids.update(int(v) for v in value)
+        return ids
+
+    def _generate(self, inputs: dict):
+        """Gọi model.generate, xin trả về thêm logits của từng bước để đo độ tự tin.
+
+        return_dict_in_generate=True : kết quả là object có .sequences (token) và .logits/.scores
+        output_logits=True           : logits GỐC của model. Khác với .scores là logits đã qua các
+                                       bộ xử lý như repetition_penalty (generation_config của Qwen
+                                       có repetition_penalty=1.05). Đo độ tự tin nên dùng logits gốc.
+
+        Greedy vẫn chọn token như cũ: các tham số này chỉ yêu cầu TRẢ VỀ thêm thông tin, không
+        đổi cách chọn token. Kiểm tra tái lập ở notebook chặng 8 xác nhận điều này.
+
+        Bản transformers cũ không có output_logits: thử lại chỉ với output_scores.
+        """
+        common = dict(max_new_tokens=self.s.max_new_tokens, do_sample=False, return_dict_in_generate=True)
+        try:
+            out = self.model.generate(**inputs, **common, output_logits=True, output_scores=True)
+        except (TypeError, ValueError):
+            out = self.model.generate(**inputs, **common, output_scores=True)
+        step_logits = getattr(out, "logits", None) or out.scores
+        return out.sequences, step_logits
 
     def generate(self, image: str | Path | Image.Image, prompt: str) -> dict:
         """Trả lời MỘT câu hỏi.
@@ -113,12 +195,12 @@ class QwenVLM:
         # inference_mode: không lưu thông tin để tính đạo hàm (chỉ cần khi huấn luyện),
         # nên tiết kiệm RAM và chạy nhanh hơn
         with torch.inference_mode():
-            out = self.model.generate(**inputs, max_new_tokens=self.s.max_new_tokens, do_sample=False)
+            sequences, step_logits = self._generate(inputs)
         seconds = time.perf_counter() - t0
 
-        # out chứa CẢ prompt lẫn phần mới sinh; cắt bỏ phần prompt, chỉ giữ token mới
+        # sequences chứa CẢ prompt lẫn phần mới sinh; cắt bỏ phần prompt, chỉ giữ token mới
         n_in = inputs["input_ids"].shape[1]
-        new_tokens = out[0, n_in:]
+        new_tokens = sequences[0, n_in:]
         raw = self.processor.decode(new_tokens, skip_special_tokens=True)
         return {"raw_output": raw, "n_input_tokens": int(n_in), "n_image_tokens": n_img,
-                "seconds": round(seconds, 2)}
+                "seconds": round(seconds, 2), **answer_confidence(step_logits, new_tokens, self.stop_ids)}

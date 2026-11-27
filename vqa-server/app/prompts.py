@@ -46,8 +46,64 @@ INSTRUCTIONS = {
 }
 
 
+# -----------------------------------------------------------------------------
+# Chặng 8: bố cục "context TRƯỚC, câu hỏi SAU" (layout="context_first")
+# -----------------------------------------------------------------------------
+# Phân tích chặng 7 (compare_vqa.py, 787 câu val) cho thấy context làm Qwen 3B tệ đi:
+#   - 217 câu Base 1 đúng bị Adv 2 làm sai ("collie" -> "Border Collie", "horns" -> "Ossicones")
+#   - 12-17% câu trả lời thành một câu văn ("The person is wearing sneakers") -> 0 điểm
+# Nguyên nhân có thể là BỐ CỤC: kiểu cũ đặt "Question:" ở ĐẦU, sau đó ~1.000 token context,
+# rồi mới tới câu lệnh. Câu hỏi bị đẩy ra xa, và model bắt chước định dạng "[i] Title: text".
+#
+# Bố cục mới:
+#     Reference passages from Wikipedia (they may be irrelevant):
+#     - Okapi: The okapi is ...
+#     - Giraffe: Giraffes are ...
+#     <câu dặn chống nhiễu, tùy chọn>
+#     Question: What is the closest relative of this animal?
+#     Answer the question using a single word or phrase.
+#
+# Hai dòng cuối GIỐNG HỆT prompt Base 1 kiểu "qwen" (63,0 trên dev100, 60,69 trên val).
+# Tức là: prompt mới = prompt Base 1 + một khối tài liệu tham khảo đặt phía trên.
+# Model gặp lại đúng định dạng VQA mà nó được huấn luyện ở ngay cuối, sát chỗ phải trả lời.
+CONTEXT_HEADER = "Reference passages from Wikipedia (they may be irrelevant):"
+
+# Câu dặn chống nhiễu (guard): nói thẳng với model rằng tài liệu có thể sai chủ đề,
+# và đáp án nên là từ thông dụng (đáp án OK-VQA trung bình chỉ 1,26 từ, kiểu "collie", "horns").
+GUARD_INSTRUCTION = ("Use the passages only if they help answer the question; otherwise rely on the image "
+                     "and common knowledge. Prefer a short, common answer.")
+FINAL_INSTRUCTION = "Answer the question using a single word or phrase."
+LAYOUTS = ("question_first", "context_first")
+
+
+def _context_lines(contexts: list[dict], max_words_per_context: int | None, numbered: bool,
+                   show_titles: bool) -> list[str]:
+    """Biến danh sách đoạn văn thành các dòng văn bản, mỗi đoạn một dòng.
+
+    Tham số:
+        contexts              : [{"title": ..., "text": ...}, ...] đã cắt còn K đoạn
+        max_words_per_context : cắt mỗi đoạn còn tối đa N từ (None = giữ nguyên)
+        numbered              : True  -> "[1] Okapi: ..." (bố cục cũ, giữ để tái lập chặng 7)
+                                False -> "- Okapi: ..."   (bố cục mới, tránh model chép kiểu "[1] ...")
+        show_titles           : False -> bỏ tiêu đề bài, chỉ giữ nội dung. Dùng để kiểm tra giả thuyết
+                                "model chép tiêu đề bài không liên quan" ("canine" -> "Shetland Sheepdog")
+
+    Trả về: list chuỗi, mỗi chuỗi là một đoạn đã gộp khoảng trắng.
+    """
+    lines = []
+    for i, c in enumerate(contexts, 1):
+        text = " ".join(c["text"].split())       # gộp nhiều khoảng trắng/xuống dòng thành 1 khoảng trắng
+        if max_words_per_context:
+            text = " ".join(text.split()[:max_words_per_context])
+        title = (c.get("title") or "").strip() if show_titles else ""
+        marker = f"[{i}]" if numbered else "-"
+        lines.append(f"{marker} {title}: {text}" if title else f"{marker} {text}")
+    return lines
+
+
 def build_prompt(question: str, contexts: list[dict] | None = None, max_words_per_context: int | None = None,
-                 style: str = "plan") -> str:
+                 style: str = "plan", max_contexts: int | None = None, layout: str = "question_first",
+                 guard: bool = False, show_titles: bool = True) -> str:
     """Tạo phần CHỮ của prompt. Ảnh được gắn riêng ở vlm.py.
 
     Tham số:
@@ -56,23 +112,46 @@ def build_prompt(question: str, contexts: list[dict] | None = None, max_words_pe
         max_words_per_context : cắt mỗi đoạn còn tối đa N từ (None = giữ nguyên).
                                 5 đoạn × 200 từ ≈ 1.300 token: trên CPU rất chậm, nên có tùy chọn
                                 rút gọn để thử nhanh. Thí nghiệm chính thức giữ nguyên độ dài.
-        style                 : "plan" (mặc định, đúng kế hoạch) hoặc "qwen" (xem INSTRUCTIONS)
+        style                 : "plan" (mặc định, đúng kế hoạch) hoặc "qwen" (xem INSTRUCTIONS).
+                                Chỉ áp dụng cho layout="question_first".
+        max_contexts          : chỉ dùng K đoạn ĐẦU (đã xếp theo hạng retrieval). None = dùng hết.
+                                Chặng 8 thử K = 1, 2, 3, 5: ít đoạn thì ít nhiễu nhưng dễ thiếu đáp án.
+        layout                : "question_first" (mặc định, bố cục chặng 5-7) hoặc "context_first"
+                                (chặng 8, xem giải thích ở trên)
+        guard                 : True -> thêm GUARD_INSTRUCTION (chỉ dùng với layout="context_first")
+        show_titles           : False -> bỏ tiêu đề bài khỏi mỗi đoạn
 
-    Đánh số [1], [2]... cho từng đoạn: giúp model phân biệt ranh giới các đoạn,
+    Mặc định của mọi tham số mới giữ prompt Y HỆT chặng 5-7, nên kết quả cũ vẫn tái lập được.
+
+    Đánh số [1], [2]... cho từng đoạn (bố cục cũ): giúp model phân biệt ranh giới các đoạn,
     và sau này phân tích được model dựa vào đoạn nào.
     """
     if style not in INSTRUCTIONS:
         raise ValueError(f"style phải là một trong {list(INSTRUCTIONS)}")
+    if layout not in LAYOUTS:
+        raise ValueError(f"layout phải là một trong {list(LAYOUTS)}")
+    if max_contexts is not None:
+        if max_contexts < 1:
+            raise ValueError("max_contexts phải >= 1 (muốn không có context thì truyền contexts=None)")
+        contexts = (contexts or [])[:max_contexts]
+
+    if layout == "context_first":
+        # Không có context thì đúng bằng prompt Base 1 kiểu "qwen" (so sánh công bằng)
+        lines = []
+        if contexts:
+            lines.append(CONTEXT_HEADER)
+            lines.extend(_context_lines(contexts, max_words_per_context, numbered=False, show_titles=show_titles))
+            if guard:
+                lines.append(GUARD_INSTRUCTION)
+        lines.append(f"Question: {question.strip()}")
+        lines.append(FINAL_INSTRUCTION)
+        return "\n".join(lines)
+
     with_ctx, no_ctx = INSTRUCTIONS[style]
     lines = [f"Question: {question.strip()}"]
     if contexts:
         lines.append("Context:")
-        for i, c in enumerate(contexts, 1):
-            text = " ".join(c["text"].split())       # gộp nhiều khoảng trắng/xuống dòng thành 1 khoảng trắng
-            if max_words_per_context:
-                text = " ".join(text.split()[:max_words_per_context])
-            title = (c.get("title") or "").strip()
-            lines.append(f"[{i}] {title}: {text}" if title else f"[{i}] {text}")
+        lines.extend(_context_lines(contexts, max_words_per_context, numbered=True, show_titles=show_titles))
         lines.append(with_ctx)
     else:
         lines.append(no_ctx)

@@ -36,8 +36,13 @@ def read_jsonl(path: str | Path) -> list[dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
+# Các trường độ tự tin mà QwenVLM trả về (chặng 8). MockVLM không có: khi đó không ghi.
+CONFIDENCE_FIELDS = ("answer_logprob_mean", "answer_prob_first", "n_answer_tokens")
+
+
 def run_split(vlm, records: list[dict], image_dir: str | Path, out_path: str | Path,
-              style: str = "plan", contexts_by_qid: dict | None = None, log_every: int = 20) -> list[dict]:
+              style: str = "plan", contexts_by_qid: dict | None = None, log_every: int = 20,
+              prompt_kwargs: dict | None = None) -> list[dict]:
     """Cho VLM trả lời mọi câu trong records, ghi dần vào out_path.
 
     Tham số:
@@ -48,9 +53,14 @@ def run_split(vlm, records: list[dict], image_dir: str | Path, out_path: str | P
         style           : kiểu câu lệnh prompt ("plan" | "qwen")
         contexts_by_qid : question_id -> list đoạn văn (chặng 7). None = Base 1, không context
         log_every       : cứ bao nhiêu câu thì in tiến độ một lần
+        prompt_kwargs   : tham số THÊM cho build_prompt (chặng 8), ví dụ
+                          {"layout": "context_first", "guard": True, "max_contexts": 3}.
+                          None = prompt y hệt chặng 5-7. Được ghi vào mỗi dòng kết quả (trường
+                          "prompt_cfg") để sau này nhìn file là biết chạy bằng cấu hình nào.
 
     Trả về: TOÀN BỘ kết quả trong file (cả phần đã có từ trước lẫn phần mới chạy).
     """
+    prompt_kwargs = dict(prompt_kwargs or {})
     out_path, image_dir = Path(out_path), Path(image_dir)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     done = {r["question_id"] for r in read_jsonl(out_path)}
@@ -64,12 +74,18 @@ def run_split(vlm, records: list[dict], image_dir: str | Path, out_path: str | P
     with out_path.open("a", encoding="utf-8") as f:
         for i, r in enumerate(todo, 1):
             contexts = (contexts_by_qid or {}).get(r["question_id"])
-            prompt = build_prompt(r["question"], contexts, style=style)
+            prompt = build_prompt(r["question"], contexts, style=style, **prompt_kwargs)
             out = vlm.generate(image_dir / r["image_file"], prompt)
+            # Số đoạn THỰC SỰ đưa vào prompt (sau khi cắt còn max_contexts đoạn)
+            k = prompt_kwargs.get("max_contexts")
+            n_used = len(contexts or []) if k is None else min(k, len(contexts or []))
             row = {"question_id": r["question_id"], "prediction": extract_answer(out["raw_output"]),
                    "raw_output": out["raw_output"], "style": style,
-                   "n_contexts": len(contexts or []), "n_input_tokens": out["n_input_tokens"],
+                   "n_contexts": n_used, "n_input_tokens": out["n_input_tokens"],
                    "n_image_tokens": out["n_image_tokens"], "seconds": out["seconds"]}
+            if prompt_kwargs:
+                row["prompt_cfg"] = prompt_kwargs
+            row.update({key: out[key] for key in CONFIDENCE_FIELDS if key in out})
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             f.flush()   # đẩy ngay xuống đĩa: phiên bị ngắt cũng không mất câu vừa xong
             if i % log_every == 0 or i == len(todo):

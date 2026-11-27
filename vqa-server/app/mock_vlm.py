@@ -22,8 +22,11 @@ from __future__ import annotations
 
 import re
 
-# Tìm dòng "[1] Tiêu đề: nội dung..." trong prompt, lấy phần tiêu đề
-_FIRST_CONTEXT_TITLE = re.compile(r"^\[1\] ([^:\n]+):", re.MULTILINE)
+# Tìm dòng đoạn văn ĐẦU TIÊN trong prompt, lấy phần tiêu đề:
+#   bố cục cũ (chặng 5-7) : "[1] Tiêu đề: nội dung..."
+#   bố cục mới (chặng 8)  : "- Tiêu đề: nội dung..."
+# re.search trả về lần khớp đầu tiên, tức đúng đoạn có hạng retrieval cao nhất.
+_FIRST_CONTEXT_TITLE = re.compile(r"^(?:\[1\]|-) ([^:\n]+):", re.MULTILINE)
 
 
 class MockVLM:

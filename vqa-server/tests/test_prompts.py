@@ -57,3 +57,51 @@ def test_cat_ngan_context():
 ])
 def test_extract_answer(raw, expected):
     assert extract_answer(raw) == expected
+
+
+# -----------------------------------------------------------------------------
+# Chặng 8: bố cục context_first, câu dặn chống nhiễu, giới hạn K đoạn
+# -----------------------------------------------------------------------------
+from app.prompts import CONTEXT_HEADER, FINAL_INSTRUCTION, GUARD_INSTRUCTION  # noqa: E402
+
+CTX3 = [{"title": "Okapi", "text": "The okapi is a relative."},
+        {"title": "Giraffe", "text": "Giraffes are tall."},
+        {"title": "Zebra", "text": "Zebras have stripes."}]
+
+
+def test_mac_dinh_van_giu_prompt_chang_7():
+    """Tham số mới để mặc định thì prompt phải Y HỆT chặng 7 (tái lập kết quả cũ)."""
+    old = build_prompt("Q?", CTX3, style="qwen")
+    assert old == build_prompt("Q?", CTX3, style="qwen", layout="question_first", guard=False, show_titles=True)
+    assert old.startswith("Question: Q?\nContext:\n[1] Okapi:")
+
+
+def test_context_first_khong_context_bang_base1_qwen():
+    """Không có context thì bố cục mới phải trùng prompt Base 1 kiểu qwen: so sánh công bằng."""
+    assert build_prompt("Q?", None, layout="context_first") == build_prompt("Q?", style="qwen")
+
+
+def test_context_first_co_guard():
+    lines = build_prompt("What is this?", CTX3, layout="context_first", guard=True).split("\n")
+    assert lines == [
+        CONTEXT_HEADER,
+        "- Okapi: The okapi is a relative.",
+        "- Giraffe: Giraffes are tall.",
+        "- Zebra: Zebras have stripes.",
+        GUARD_INSTRUCTION,
+        "Question: What is this?",
+        FINAL_INSTRUCTION,                       # câu lệnh nằm CUỐI, sát chỗ model trả lời
+    ]
+
+
+def test_max_contexts_va_bo_tieu_de():
+    p = build_prompt("Q?", CTX3, layout="context_first", max_contexts=2, show_titles=False)
+    assert "- The okapi is a relative." in p and "- Giraffes are tall." in p
+    assert "Zebra" not in p and "Okapi:" not in p and GUARD_INSTRUCTION not in p
+
+
+def test_tham_so_sai():
+    with pytest.raises(ValueError):
+        build_prompt("Q?", CTX3, layout="abc")
+    with pytest.raises(ValueError):
+        build_prompt("Q?", CTX3, max_contexts=0)
