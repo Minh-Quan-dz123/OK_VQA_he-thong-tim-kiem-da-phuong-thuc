@@ -17,10 +17,14 @@ không tin vào con số in trên Kaggle. Giống chặng 7: Kaggle chỉ sinh c
                                    cùng định dạng với base1_val.json để phân tích lỗi tiếp
 
 Cách chạy (ở thư mục gốc repo, venv nào cũng được vì chỉ dùng thư viện chuẩn):
-    python evaluation/src/stage8_report.py
+    python evaluation/src/stage8_report.py                      # kết quả Qwen 3B (chặng 8)
+    python evaluation/src/stage8_report.py --in-dir data/kaggle/stage9_output --tag stage9_7b
+                                                                # kết quả Qwen 7B (chặng 9)
+--tag đặt tên file kết quả, nên chấm 7B không ghi đè kết quả 3B.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -58,36 +62,52 @@ def acc(records: list[dict], rows: list[dict]) -> dict:
 
 
 def main() -> None:
-    """Chấm dev100, val, gating; in bảng và ghi file kết quả."""
-    meta = json.loads((IN_DIR / "stage8_run_meta.json").read_text(encoding="utf-8"))
+    """Chấm dev100, val, gating; in bảng và ghi file kết quả.
+
+    Hai notebook chặng 8 (Qwen 3B) và chặng 9 (Qwen 7B) ghi output CÙNG tên file và cùng cấu trúc
+    stage8_run_meta.json, nên một script chấm được cả hai; chỉ khác thư mục đầu vào và tên đầu ra.
+    """
+    ap = argparse.ArgumentParser(description="Chấm lại kết quả chặng 8/9 trên laptop")
+    ap.add_argument("--in-dir", default=str(IN_DIR), help="thư mục chứa output tải từ Kaggle")
+    ap.add_argument("--tag", default="stage8", help="tiền tố tên file kết quả trong evaluation/results")
+    args = ap.parse_args()
+    in_dir = Path(args.in_dir)
+    if not in_dir.is_absolute():
+        in_dir = ROOT / in_dir
+    meta_path = in_dir / "stage8_run_meta.json"
+    if not meta_path.exists():
+        raise SystemExit(f"Không thấy {meta_path}: đã tải đủ output từ Kaggle chưa?")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    if meta.get("model_id"):
+        print(f"Model: {meta['model_id']} (revision {meta.get('revision', '?')})")
     grid = meta["config"]["grid"]
     best = meta["best_config"]
     dev = read_jsonl(EVAL_DIR / "okvqa_animals_dev100.jsonl")
     val = read_jsonl(EVAL_DIR / "okvqa_animals_val.jsonl")
 
     # --- Phần A: dev100 ---
-    base_dev = read_jsonl(IN_DIR / "base1_dev100.jsonl")
+    base_dev = read_jsonl(in_dir / "base1_dev100.jsonl")
     dev_table = {"base1": acc(dev, base_dev)}
     for g in grid:
-        dev_table[g["name"]] = acc(dev, read_jsonl(IN_DIR / f"dev100_{g['name']}.jsonl"))
+        dev_table[g["name"]] = acc(dev, read_jsonl(in_dir / f"dev100_{g['name']}.jsonl"))
     print(f"{'dev100':15s} | {'acc':>6s} | {'vs base1':>8s} | {'% dài':>5s}")
     for name, s in dev_table.items():
         mark = "  <- thắng" if name == best["name"] else ""
         print(f"{name:15s} | {s['acc']:6.2f} | {s['acc'] - dev_table['base1']['acc']:+8.2f} | {s['long_rate']:5.1f}{mark}")
 
     # --- Phần B + C: val và gating ---
-    base_val = read_jsonl(IN_DIR / "base1conf_val.jsonl")
+    base_val = read_jsonl(in_dir / "base1conf_val.jsonl")
     val_table = {"base1": acc(val, base_val)}
     gating_table = {}
     for src in meta["config"]["val_sources"]:
-        rag_val = read_jsonl(IN_DIR / f"stage8_{src}_val.jsonl")
+        rag_val = read_jsonl(in_dir / f"stage8_{src}_val.jsonl")
         val_table[src] = acc(val, rag_val)
         # Chính sách chọn trên dev100: dùng đúng file dev100 notebook đã dùng (cùng nguồn, cùng prompt)
-        dev_file = (IN_DIR / f"dev100_{best['name']}.jsonl" if best["source"] == src
-                    else IN_DIR / f"dev100_{src}_{best['name']}.jsonl")
+        dev_file = (in_dir / f"dev100_{best['name']}.jsonl" if best["source"] == src
+                    else in_dir / f"dev100_{src}_{best['name']}.jsonl")
         policy = gating.tune(dev, by_qid(base_dev), by_qid(read_jsonl(dev_file)))
         res = gating.evaluate_policy(val, by_qid(base_val), by_qid(rag_val), policy)
-        out = RESULTS / f"stage8_gating_{src}_val.json"
+        out = RESULTS / f"{args.tag}_gating_{src}_val.json"
         out.write_text(json.dumps(res["evaluation"], indent=2, ensure_ascii=False), encoding="utf-8")
         gating_table[src] = {"policy": policy, **{k: v for k, v in res.items() if k != "evaluation"}}
 
@@ -102,9 +122,9 @@ def main() -> None:
               f"   (dùng context ở {g['rag_share']}% câu, oracle {g['oracle_acc']:.2f})")
 
     summary = {"best_config": best, "dev100": dev_table, "val": val_table, "gating": gating_table}
-    path = RESULTS / "stage8_summary.json"
+    path = RESULTS / f"{args.tag}_summary.json"
     path.write_text(json.dumps(summary, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
-    print(f"\nĐã ghi {path} và {len(gating_table)} file stage8_gating_<src>_val.json")
+    print(f"\nĐã ghi {path} và {len(gating_table)} file {args.tag}_gating_<src>_val.json")
 
 
 if __name__ == "__main__":
