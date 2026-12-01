@@ -42,7 +42,7 @@ CONFIDENCE_FIELDS = ("answer_logprob_mean", "answer_prob_first", "n_answer_token
 
 def run_split(vlm, records: list[dict], image_dir: str | Path, out_path: str | Path,
               style: str = "plan", contexts_by_qid: dict | None = None, log_every: int = 20,
-              prompt_kwargs: dict | None = None) -> list[dict]:
+              prompt_kwargs: dict | None = None, anchor_by_qid: dict | None = None) -> list[dict]:
     """Cho VLM trả lời mọi câu trong records, ghi dần vào out_path.
 
     Tham số:
@@ -57,6 +57,10 @@ def run_split(vlm, records: list[dict], image_dir: str | Path, out_path: str | P
                           {"layout": "context_first", "guard": True, "max_contexts": 3}.
                           None = prompt y hệt chặng 5-7. Được ghi vào mỗi dòng kết quả (trường
                           "prompt_cfg") để sau này nhìn file là biết chạy bằng cấu hình nào.
+
+        anchor_by_qid   : question_id -> đáp án Base 1 (chặng 11, layout="anchor"). Mỗi câu được
+                          truyền đáp án của CHÍNH nó vào build_prompt(first_answer=...), và được ghi
+                          vào dòng kết quả (trường "first_answer") để phân tích model có đổi đáp án không.
 
     Trả về: TOÀN BỘ kết quả trong file (cả phần đã có từ trước lẫn phần mới chạy).
     """
@@ -74,7 +78,10 @@ def run_split(vlm, records: list[dict], image_dir: str | Path, out_path: str | P
     with out_path.open("a", encoding="utf-8") as f:
         for i, r in enumerate(todo, 1):
             contexts = (contexts_by_qid or {}).get(r["question_id"])
-            prompt = build_prompt(r["question"], contexts, style=style, **prompt_kwargs)
+            extra = {}
+            if anchor_by_qid is not None:
+                extra["first_answer"] = anchor_by_qid.get(r["question_id"])
+            prompt = build_prompt(r["question"], contexts, style=style, **prompt_kwargs, **extra)
             out = vlm.generate(image_dir / r["image_file"], prompt)
             # Số đoạn THỰC SỰ đưa vào prompt (sau khi cắt còn max_contexts đoạn)
             k = prompt_kwargs.get("max_contexts")
@@ -85,6 +92,8 @@ def run_split(vlm, records: list[dict], image_dir: str | Path, out_path: str | P
                    "n_image_tokens": out["n_image_tokens"], "seconds": out["seconds"]}
             if prompt_kwargs:
                 row["prompt_cfg"] = prompt_kwargs
+            if extra:
+                row["first_answer"] = extra["first_answer"]
             row.update({key: out[key] for key in CONFIDENCE_FIELDS if key in out})
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             f.flush()   # đẩy ngay xuống đĩa: phiên bị ngắt cũng không mất câu vừa xong

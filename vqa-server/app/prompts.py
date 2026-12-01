@@ -73,7 +73,63 @@ CONTEXT_HEADER = "Reference passages from Wikipedia (they may be irrelevant):"
 GUARD_INSTRUCTION = ("Use the passages only if they help answer the question; otherwise rely on the image "
                      "and common knowledge. Prefer a short, common answer.")
 FINAL_INSTRUCTION = "Answer the question using a single word or phrase."
-LAYOUTS = ("question_first", "context_first")
+LAYOUTS = ("question_first", "context_first", "anchor")
+
+# -----------------------------------------------------------------------------
+# Chặng 11: bố cục "NEO" (layout="anchor") + ví dụ mẫu (few-shot), KHÔNG cần fine-tune
+# -----------------------------------------------------------------------------
+# Phân tích chặng 8-9 trên val: context giúp đúng thêm 54 câu nhưng làm SAI 145 câu Base 1 vốn đúng.
+# Lý do: prompt cũ để model trả lời LẠI TỪ ĐẦU sau khi đọc context, nên mặc định là "tin context".
+# Bố cục neo ĐẢO mặc định: đưa đáp án Base 1 (chỉ nhìn ảnh) vào prompt, dặn model GIỮ đáp án đó,
+# chỉ đổi khi đoạn văn cho thấy rõ có đáp án tốt hơn. Giống học sinh đã làm xong bài, chỉ sửa câu
+# nào sách chứng minh là sai, chứ không làm lại cả bài theo sách.
+#
+#     <khối ví dụ mẫu, tùy chọn>
+#     Reference passage from Wikipedia (it may be irrelevant):
+#     - Border Collie: The Border Collie is a British breed of herding dog...
+#     Question: What breed is this dog?
+#     First answer (from the image alone): collie
+#     <câu dặn giữ đáp án>
+#     Answer the question using a single word or phrase.
+#
+# Qwen 7B rất nghe lời câu dặn (chặng 9: câu "they may be irrelevant" làm nó từ chối trả lời);
+# bố cục neo biến tính "nghe lời" đó thành lợi thế.
+ANCHOR_HEADER = "Reference passage from Wikipedia (it may be irrelevant):"
+ANCHOR_RULE = ("Keep the first answer unless the passage clearly shows it is wrong or gives the specific fact "
+               "the question asks for. Use a short, everyday answer, like a typical person would.")
+
+# Ví dụ mẫu CHỈ CÓ CHỮ (không ảnh, để prompt không quá dài). Tự viết tay, KHÔNG lấy từ val hay
+# dev100, để không rò rỉ đáp án tập đánh giá. Mỗi ví dụ dạy một tình huống:
+#   cat, collie, milk : đoạn văn quá chi tiết (Felis catus, Border Collie, Holstein) -> giữ từ thông dụng
+#   joey, fish        : đoạn văn có đúng kiến thức câu hỏi cần -> đổi theo đoạn văn
+#   20 years          : đoạn văn không liên quan -> giữ nguyên đáp án đầu
+FEWSHOT_EXAMPLES = [
+    ("What kind of animal is this?", "cat",
+     "Cat: The cat (Felis catus) is a small domesticated carnivorous mammal.", "cat"),
+    ("What is a baby of this animal called?", "baby",
+     "Kangaroo: A young kangaroo is called a joey.", "joey"),
+    ("What breed is this dog?", "collie",
+     "Border Collie: The Border Collie is a British breed of herding dog.", "collie"),
+    ("How long can this animal live?", "20 years",
+     "Zebra: Zebras have distinctive black-and-white striped coats.", "20 years"),
+    ("What is this animal raised for?", "milk",
+     "Holstein Friesian: The Holstein is a breed of dairy cattle known for high milk production.", "milk"),
+    ("What do these birds eat?", "bread",
+     "Pelican: Pelicans feed mainly on fish caught near the water surface.", "fish"),
+]
+
+
+def fewshot_block() -> list[str]:
+    """Các dòng của khối ví dụ mẫu, mỗi ví dụ một dòng gọn (câu hỏi | đáp án đầu | đoạn văn | đáp án cuối).
+
+    Câu mở đầu nói rõ đây chỉ là ví dụ, không liên quan đến ảnh hiện tại, để model không lấy
+    "cat" hay "joey" làm đáp án cho câu hỏi thật.
+    """
+    lines = ["Examples of how to decide (they are NOT about the current image):"]
+    for q, first, passage, final in FEWSHOT_EXAMPLES:
+        lines.append(f'Question: {q} | First answer: {first} | Passage: "{passage}" | Final answer: {final}')
+    lines.append("Now the real question:")
+    return lines
 
 
 def _context_lines(contexts: list[dict], max_words_per_context: int | None, numbered: bool,
@@ -103,7 +159,8 @@ def _context_lines(contexts: list[dict], max_words_per_context: int | None, numb
 
 def build_prompt(question: str, contexts: list[dict] | None = None, max_words_per_context: int | None = None,
                  style: str = "plan", max_contexts: int | None = None, layout: str = "question_first",
-                 guard: bool = False, show_titles: bool = True) -> str:
+                 guard: bool = False, show_titles: bool = True, first_answer: str | None = None,
+                 fewshot: bool = False) -> str:
     """Tạo phần CHỮ của prompt. Ảnh được gắn riêng ở vlm.py.
 
     Tham số:
@@ -120,6 +177,8 @@ def build_prompt(question: str, contexts: list[dict] | None = None, max_words_pe
                                 (chặng 8, xem giải thích ở trên)
         guard                 : True -> thêm GUARD_INSTRUCTION (chỉ dùng với layout="context_first")
         show_titles           : False -> bỏ tiêu đề bài khỏi mỗi đoạn
+        first_answer          : (layout="anchor") đáp án Base 1 của chính câu này, BẮT BUỘC khi có context
+        fewshot               : (layout="anchor") True -> thêm khối ví dụ mẫu FEWSHOT_EXAMPLES ở đầu
 
     Mặc định của mọi tham số mới giữ prompt Y HỆT chặng 5-7, nên kết quả cũ vẫn tái lập được.
 
@@ -135,7 +194,19 @@ def build_prompt(question: str, contexts: list[dict] | None = None, max_words_pe
             raise ValueError("max_contexts phải >= 1 (muốn không có context thì truyền contexts=None)")
         contexts = (contexts or [])[:max_contexts]
 
-    if layout == "context_first":
+    if layout == "anchor" and contexts:
+        if not first_answer or not first_answer.strip():
+            raise ValueError("layout='anchor' cần first_answer (đáp án Base 1 của câu này)")
+        lines = fewshot_block() if fewshot else []
+        lines.append(ANCHOR_HEADER)
+        lines.extend(_context_lines(contexts, max_words_per_context, numbered=False, show_titles=show_titles))
+        lines.append(f"Question: {question.strip()}")
+        lines.append(f"First answer (from the image alone): {first_answer.strip()}")
+        lines.append(ANCHOR_RULE)
+        lines.append(FINAL_INSTRUCTION)
+        return "\n".join(lines)
+
+    if layout in ("context_first", "anchor"):
         # Không có context thì đúng bằng prompt Base 1 kiểu "qwen" (so sánh công bằng)
         lines = []
         if contexts:

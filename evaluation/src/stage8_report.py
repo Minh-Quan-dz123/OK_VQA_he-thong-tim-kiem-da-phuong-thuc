@@ -98,7 +98,7 @@ def main() -> None:
     # --- Phần B + C: val và gating ---
     base_val = read_jsonl(in_dir / "base1conf_val.jsonl")
     val_table = {"base1": acc(val, base_val)}
-    gating_table = {}
+    gating_table, fallback_table = {}, {}
     for src in meta["config"]["val_sources"]:
         rag_val = read_jsonl(in_dir / f"stage8_{src}_val.jsonl")
         val_table[src] = acc(val, rag_val)
@@ -110,6 +110,8 @@ def main() -> None:
         out = RESULTS / f"{args.tag}_gating_{src}_val.json"
         out.write_text(json.dumps(res["evaluation"], indent=2, ensure_ascii=False), encoding="utf-8")
         gating_table[src] = {"policy": policy, **{k: v for k, v in res.items() if k != "evaluation"}}
+        # Chặng 11: luật hậu xử lý (không có tham số nên không cần chọn trên dev100)
+        fallback_table[src] = gating.evaluate_fallback(val, by_qid(base_val), by_qid(rag_val))
 
     print(f"\n{'val (' + str(len(val)) + ' câu)':28s} | {'acc':>6s} | {'vs base1':>8s}")
     b1 = val_table["base1"]["acc"]
@@ -121,7 +123,12 @@ def main() -> None:
         print(f"{src + ' + prompt mới + gating':28s} | {g['acc']:6.2f} | {g['acc'] - b1:+8.2f}"
               f"   (dùng context ở {g['rag_share']}% câu, oracle {g['oracle_acc']:.2f})")
 
-    summary = {"best_config": best, "dev100": dev_table, "val": val_table, "gating": gating_table}
+    for src, f in fallback_table.items():
+        print(f"{src + ' + prompt mới + hậu xử lý':28s} | {f['acc']:6.2f} | {f['acc'] - b1:+8.2f}"
+              f"   (dùng context ở {f['rag_share']}% câu, lý do quay về Base 1: {f['reasons']})")
+
+    summary = {"best_config": best, "dev100": dev_table, "val": val_table, "gating": gating_table,
+               "fallback": fallback_table}
     path = RESULTS / f"{args.tag}_summary.json"
     path.write_text(json.dumps(summary, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     print(f"\nĐã ghi {path} và {len(gating_table)} file {args.tag}_gating_<src>_val.json")

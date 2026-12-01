@@ -73,3 +73,10 @@ def test_prompt_kwargs_va_do_tu_tin(tmp_path):
 def test_khong_co_do_tu_tin_thi_khong_ghi(tmp_path):
     rows = run_split(MockVLM(), records(1), tmp_path, tmp_path / "p.jsonl")
     assert "answer_prob_first" not in rows[0] and "prompt_cfg" not in rows[0]
+
+
+def test_anchor_by_qid_truyen_dung_dap_an_tung_cau(tmp_path):
+    ctx = {0: [{"title": "Okapi", "text": "a"}], 1: [{"title": "Zebra", "text": "b"}]}
+    rows = run_split(MockVLM(), records(2), tmp_path, tmp_path / "p.jsonl", style="qwen", contexts_by_qid=ctx,
+                     prompt_kwargs={"layout": "anchor", "max_contexts": 1}, anchor_by_qid={0: "cat", 1: "dog"})
+    assert {r["question_id"]: r["first_answer"] for r in rows} == {0: "cat", 1: "dog"}

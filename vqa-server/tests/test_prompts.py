@@ -105,3 +105,29 @@ def test_tham_so_sai():
         build_prompt("Q?", CTX3, layout="abc")
     with pytest.raises(ValueError):
         build_prompt("Q?", CTX3, max_contexts=0)
+
+
+# -----------------------------------------------------------------------------
+# Chặng 11: bố cục neo (anchor) + ví dụ mẫu
+# -----------------------------------------------------------------------------
+from app.prompts import ANCHOR_HEADER, ANCHOR_RULE, FEWSHOT_EXAMPLES  # noqa: E402
+
+
+def test_anchor_co_dap_an_dau_va_cau_lenh_cuoi():
+    lines = build_prompt("What breed?", CTX3, layout="anchor", max_contexts=1, first_answer="collie").split("\n")
+    assert lines == [ANCHOR_HEADER, "- Okapi: The okapi is a relative.", "Question: What breed?",
+                     "First answer (from the image alone): collie", ANCHOR_RULE, FINAL_INSTRUCTION]
+
+
+def test_anchor_fewshot_dat_o_dau():
+    p = build_prompt("Q?", CTX3, layout="anchor", max_contexts=1, first_answer="cat", fewshot=True)
+    assert p.startswith("Examples of how to decide")
+    assert p.count("Final answer:") == len(FEWSHOT_EXAMPLES)
+    assert p.index("Now the real question:") < p.index(ANCHOR_HEADER)
+    assert p.endswith(FINAL_INSTRUCTION)
+
+
+def test_anchor_khong_context_bang_base1_va_thieu_dap_an_dau_thi_loi():
+    assert build_prompt("Q?", None, layout="anchor", first_answer="cat") == build_prompt("Q?", style="qwen")
+    with pytest.raises(ValueError):
+        build_prompt("Q?", CTX3, layout="anchor", first_answer="  ")

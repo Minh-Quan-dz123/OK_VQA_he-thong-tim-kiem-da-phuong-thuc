@@ -124,3 +124,69 @@ def evaluate_policy(records: list[dict], base_rows: dict, rag_rows: dict, policy
             "oracle_acc": round(oracle, 2),
             "rag_share": round(100 * sum(c["used"] == "rag" for c in choice.values()) / len(choice), 1),
             "evaluation": result}
+
+
+# -----------------------------------------------------------------------------
+# Chặng 11: LUẬT HẬU XỬ LÝ (không cần chọn ngưỡng nên không thể "học thuộc" dev100)
+# -----------------------------------------------------------------------------
+# Chặng 9 (Qwen 7B, có context): 18% câu trả lời là câu từ chối / câu văn / liệt kê dài, đều 0 điểm.
+# Luật: nếu đáp án có context rơi vào một trong các trường hợp dưới thì lấy đáp án Base 1.
+import re  # noqa: E402
+
+_REFUSAL = re.compile(r"(does not|doesn't|cannot|can't|not possible|unable|no information|not provide|"
+                      r"not mention|not specified|not enough|unclear|unknown)", re.IGNORECASE)
+_SENTENCE_START = re.compile(r"^(the|this|it|it's|they|there|she|he|a|an)\b", re.IGNORECASE)
+
+
+def _norm(text: str) -> str:
+    """Chữ thường, bỏ dấu câu, gộp khoảng trắng: để so "Border Collie" với "collie"."""
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", (text or "").lower()).split())
+
+
+def fallback_reason(base_pred: str, rag_pred: str, rag_raw: str = "") -> str | None:
+    """Lý do bỏ đáp án có context để quay về Base 1; None nếu giữ đáp án có context.
+
+    Các luật (xét theo thứ tự):
+        "empty"    : đáp án rỗng
+        "refusal"  : câu từ chối ("The image does not provide ...")
+        "sentence" : câu văn từ 3 từ trở lên, mở đầu bằng "The / This / It ..."
+        "long"     : dài hơn LONG_WORDS từ (đáp án OK-VQA trung bình 1,26 từ)
+        "contains" : đáp án có context CHỨA đáp án Base 1 ("Border Collie" chứa "collie"): cùng ý nhưng
+                     chi tiết hơn mức người gán nhãn thường trả lời, nên lấy bản ngắn
+    Luật "contains" không áp dụng khi hai đáp án giống nhau (sau chuẩn hóa).
+    """
+    raw = (rag_raw or rag_pred or "").strip()
+    pred = (rag_pred or "").strip()
+    if not pred:
+        return "empty"
+    if _REFUSAL.search(raw):
+        return "refusal"
+    if _SENTENCE_START.match(raw) and len(raw.split()) >= 3:
+        return "sentence"
+    if len(pred.split()) > LONG_WORDS:
+        return "long"
+    nb, nr = _norm(base_pred), _norm(pred)
+    if nb and nr and nb != nr and f" {nb} " in f" {nr} ":
+        return "contains"
+    return None
+
+
+def apply_fallback(base_rows: dict, rag_rows: dict) -> dict:
+    """Áp luật hậu xử lý cho mọi câu. Trả về question_id -> {"prediction", "used", "reason"}."""
+    out = {}
+    for qid, b in base_rows.items():
+        r = rag_rows.get(qid)
+        reason = "missing" if r is None else fallback_reason(b["prediction"], r.get("prediction"), r.get("raw_output", ""))
+        out[qid] = ({"prediction": b["prediction"], "used": "base1", "reason": reason} if reason
+                    else {"prediction": r["prediction"], "used": "rag", "reason": None})
+    return out
+
+
+def evaluate_fallback(records: list[dict], base_rows: dict, rag_rows: dict) -> dict:
+    """Chấm hệ thống "context + luật hậu xử lý". Trả về điểm, tỉ lệ dùng context, đếm từng lý do."""
+    from collections import Counter
+    choice = apply_fallback(base_rows, rag_rows)
+    acc = score(records, choice)
+    reasons = Counter(c["reason"] for c in choice.values() if c["reason"])
+    return {"acc": acc, "rag_share": round(100 * sum(c["used"] == "rag" for c in choice.values()) / len(choice), 1),
+            "reasons": dict(reasons)}

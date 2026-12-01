@@ -61,3 +61,20 @@ def test_thieu_do_tu_tin_thi_dung_context():
     base = {1: {"prediction": "", "answer_prob_first": None}}
     choice = gating.apply_policy(base, {1: {"prediction": "collie"}}, "answer_prob_first", 0.5, False)
     assert choice[1] == {"prediction": "collie", "used": "rag"}
+
+
+def test_fallback_cac_luat():
+    assert gating.fallback_reason("cat", "") == "empty"
+    assert gating.fallback_reason("horse", "The image does not provide", "The image does not provide enough") == "refusal"
+    assert gating.fallback_reason("dog", "The dog appears to", "The dog appears to be herding") == "sentence"
+    assert gating.fallback_reason("leaves", "twigs leaves bark and fruit") == "long"
+    assert gating.fallback_reason("collie", "Border Collie") == "contains"
+    assert gating.fallback_reason("collie", "Collie") is None            # giống nhau sau chuẩn hóa: giữ
+    assert gating.fallback_reason("elephant trainer", "mahout") is None  # kiến thức mới: giữ context
+
+
+def test_evaluate_fallback():
+    res = gating.evaluate_fallback(RECORDS, BASE, RAG)
+    # câu 1 "Border Collie" -> contains -> collie (đúng); câu 2 là câu văn -> horn (đúng); câu 3, 4 giữ context (đúng)
+    assert res["acc"] == 100.0 and res["rag_share"] == 50.0
+    assert res["reasons"] == {"contains": 1, "sentence": 1}   # câu 2 mở đầu "the animal has..."
