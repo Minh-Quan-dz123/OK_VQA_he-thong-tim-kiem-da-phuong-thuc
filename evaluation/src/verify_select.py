@@ -155,3 +155,51 @@ def evaluate_choice(records: list[dict], rows: list[dict], src: str, lam: float,
             "per_question": [{"question_id": r["question_id"], "base1": r["base1"], "pred": preds[r["question_id"]],
                               "acc": sys_acc[r["question_id"]], "base1_acc": base_acc[r["question_id"]]}
                              for r in rows]}
+
+
+# -----------------------------------------------------------------------------
+# Kiểm định chéo (cross-validation) + khoảng tin cậy bootstrap (chặng 12b)
+# -----------------------------------------------------------------------------
+# Vì sao cần? dev100 chỉ 100 câu: quá nhỏ để chọn (λ, agg). Ở chặng 12b, dev100 chọn λ = 0 (bỏ
+# đoạn văn), trong khi tín hiệu của đoạn văn có thật nhưng yếu, 100 câu không đủ để nhìn thấy.
+#
+# Kiểm định chéo K phần trên val: chia val thành K phần. Lần lượt mỗi phần làm "đề thi": chọn (λ, agg)
+# trên K-1 phần còn lại (+ dev100), rồi áp lên phần đề thi. Mọi câu val đều được trả lời bằng tham số
+# chọn KHÔNG nhìn thấy câu đó, nên điểm tổng vẫn trung thực, mà tập dùng để chọn lớn gấp ~7 lần dev100.
+# Giống chia lớp thành 5 tổ: mỗi tổ được chấm bằng barem do 4 tổ kia thống nhất.
+import random  # noqa: E402
+
+
+def cross_validate(val_records: list[dict], val_rows: list[dict], src: str, k: int = 5, seed: int = 0,
+                   extra_records: list[dict] | None = None, extra_rows: list[dict] | None = None) -> dict:
+    """Điểm kiểm định chéo k phần trên val. extra_* (dev100) luôn được thêm vào tập chọn tham số.
+
+    Trả về: {"acc", "params": [(agg, λ) của từng phần], "preds": question_id -> đáp án}
+    """
+    rec = {r["question_id"]: r for r in val_records + (extra_records or [])}
+    ids = [r["question_id"] for r in val_rows]
+    random.Random(seed).shuffle(ids)
+    folds = [set(ids[i::k]) for i in range(k)]
+    preds, params = {}, []
+    for fold in folds:
+        tune_rows = [r for r in val_rows if r["question_id"] not in fold] + (extra_rows or [])
+        best = tune([rec[r["question_id"]] for r in tune_rows], tune_rows, src)
+        params.append((best["agg"], best["lam"]))
+        for r in val_rows:
+            if r["question_id"] in fold:
+                preds[r["question_id"]] = select(r, src, best["lam"], best["agg"])
+    return {"acc": accuracy(val_records, preds), "params": params, "preds": preds}
+
+
+def bootstrap_diff(records: list[dict], preds_a: dict, preds_b: dict, n: int = 2000, seed: int = 0) -> dict:
+    """Khoảng tin cậy 95% của (điểm A - điểm B) bằng bootstrap: lấy mẫu lại các câu hỏi n lần.
+
+    Nếu khoảng tin cậy KHÔNG chứa 0 thì chênh lệch khó là do may rủi của việc chọn câu hỏi.
+    """
+    a = {x["question_id"]: x["acc_official"] for x in evaluate(records, preds_a)["per_question"]}
+    b = {x["question_id"]: x["acc_official"] for x in evaluate(records, preds_b)["per_question"]}
+    d = [a[q] - b[q] for q in a]
+    rng = random.Random(seed)
+    samples = sorted(100 * sum(d[rng.randrange(len(d))] for _ in d) / len(d) for _ in range(n))
+    return {"diff": round(100 * sum(d) / len(d), 2), "ci95": (round(samples[int(0.025 * n)], 2),
+                                                              round(samples[int(0.975 * n)], 2))}

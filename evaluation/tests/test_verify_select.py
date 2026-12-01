@@ -63,3 +63,14 @@ def test_build_candidates_gop_bo_trung_loai_sai_dinh_dang():
     assert c[0]["sources"] == ["base1", "beam1"] and c[2]["sources"] == ["beam4", "anchor_adv1"]
     assert vs.build_candidates("", [], {})[0]["answer"] == "none"
     assert [x["answer"] for x in vs.build_candidates("collie", ["border collie"], {})] == ["collie", "border collie"]
+
+
+def test_cross_validate_va_bootstrap():
+    rows = ROWS * 3
+    recs = RECORDS * 3
+    rows = [{**r, "question_id": r["question_id"] + 10 * i} for i in range(3) for r in ROWS]
+    recs = [{**x, "question_id": x["question_id"] + 10 * i} for i in range(3) for x in RECORDS]
+    cv = vs.cross_validate(recs, rows, "adv1", k=3)
+    assert cv["acc"] == 100.0 and len(cv["params"]) == 3
+    ci = vs.bootstrap_diff(recs, cv["preds"], {r["question_id"]: r["base1"] for r in rows}, n=200)
+    assert ci["diff"] == 50.0 and ci["ci95"][0] <= 50.0 <= ci["ci95"][1]

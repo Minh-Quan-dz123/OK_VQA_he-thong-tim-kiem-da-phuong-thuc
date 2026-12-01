@@ -74,6 +74,14 @@ def main() -> None:
         c = res["changed"]
         print(f"  Đổi đáp án so với Base 1: {c['n']} câu | tốt hơn {c['better']} | tệ hơn {c['worse']}")
 
+        # Kiểm định chéo 5 phần trên val (+ dev100): chọn tham số trên tập lớn hơn dev100 nhiều lần
+        cv = vs.cross_validate(val, rows_val, src, k=5, extra_records=dev, extra_rows=rows_dev)
+        ci = vs.bootstrap_diff(val, cv["preds"], {r["question_id"]: r["base1"] for r in rows_val})
+        summary[src]["cv5"] = {"acc": cv["acc"], "params": cv["params"], "vs_base1": ci}
+        print(f"  {'Kiểm định chéo 5 phần (val + dev100)':34s} {cv['acc']:6.2f}  ({ci['diff']:+.2f}, "
+              f"khoảng tin cậy 95% [{ci['ci95'][0]:+.2f}, {ci['ci95'][1]:+.2f}])")
+        print(f"    tham số chọn ở từng phần: {cv['params']}")
+
         qtext = {r["question_id"]: r["question"] for r in val}
         for label, cond in (("tốt hơn", lambda x: x["acc"] > x["base1_acc"]),
                             ("tệ hơn", lambda x: x["acc"] < x["base1_acc"])):
