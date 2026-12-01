@@ -204,3 +204,106 @@ class QwenVLM:
         raw = self.processor.decode(new_tokens, skip_special_tokens=True)
         return {"raw_output": raw, "n_input_tokens": int(n_in), "n_image_tokens": n_img,
                 "seconds": round(seconds, 2), **answer_confidence(step_logits, new_tokens, self.stop_ids)}
+
+    # -------------------------------------------------------------------------
+    # Chặng 12: SINH ỨNG VIÊN + KIỂM CHỨNG (context làm "trọng tài", không làm "người viết")
+    # -------------------------------------------------------------------------
+    def _encode(self, image, prompt: str, answer: str | None = None) -> dict:
+        """Mã hóa ảnh + prompt (và đáp án nếu có) theo ĐÚNG chat template lúc suy luận.
+
+        answer=None : văn bản dừng ở "<|im_start|>assistant\\n" (để model sinh tiếp)
+        answer="x"  : văn bản có thêm lượt assistant "x<|im_end|>" (để chấm xác suất của "x")
+        """
+        user = {"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}
+        if answer is None:
+            text = self.processor.apply_chat_template([user], tokenize=False, add_generation_prompt=True)
+        else:
+            reply = {"role": "assistant", "content": [{"type": "text", "text": answer}]}
+            text = self.processor.apply_chat_template([user, reply], tokenize=False, add_generation_prompt=False)
+        return self.processor(text=[text], images=[image], return_tensors="pt").to(self.input_device)
+
+    def generate_candidates(self, image, prompt: str, n: int = 5) -> list[str]:
+        """Sinh n đáp án ỨNG VIÊN khác nhau bằng beam search (không ngẫu nhiên, chạy lại ra y hệt).
+
+        Beam search giữ n "nhánh" có xác suất cao nhất trong lúc sinh, thay vì chỉ 1 nhánh như greedy.
+        Kết quả: n cách trả lời mà model thấy hợp lý nhất, xếp từ cao xuống thấp, ví dụ với ảnh
+        người cưỡi voi: ["elephant trainer", "trainer", "rider", "mahout", "keeper"].
+        Các ứng viên đều là cách nói của CHÍNH model (từ thông dụng), không phải chữ chép từ Wikipedia.
+
+        Trả về: list ứng viên đã qua extract_answer, bỏ trùng (giữ thứ tự), bỏ chuỗi rỗng.
+        """
+        from .prompts import extract_answer
+        torch = self.torch
+        if isinstance(image, (str, Path)):
+            image = Image.open(image)
+        inputs = self._encode(image.convert("RGB"), prompt)
+        with torch.inference_mode():
+            out = self.model.generate(**inputs, max_new_tokens=self.s.max_new_tokens, do_sample=False,
+                                      num_beams=n, num_return_sequences=n, early_stopping=True)
+        n_in = inputs["input_ids"].shape[1]
+        seen, cands = set(), []
+        for seq in out:
+            ans = extract_answer(self.processor.decode(seq[n_in:], skip_special_tokens=True))
+            key = ans.strip().lower()
+            if key and key not in seen:
+                seen.add(key)
+                cands.append(ans.strip())
+        return cands
+
+    def score_candidates(self, image, prompt: str, candidates: list[str]) -> list[dict]:
+        """Model gán bao nhiêu xác suất cho TỪNG ứng viên làm câu trả lời của prompt này?
+
+        Với mỗi ứng viên c, đưa vào model chuỗi [prompt][assistant: c <|im_end|>] (teacher forcing) và
+        đọc log-xác-suất model gán cho từng token của c, kể cả token kết thúc. Tính token kết thúc để
+        phân biệt "Border" (chưa nói xong) với "Border Collie".
+
+        Đây là cách "hỏi" model: "nếu phải trả lời là c thì em thấy hợp lý đến đâu?". Chạy 2 lần,
+        có và không có đoạn văn, là biết đoạn văn làm ứng viên nào hợp lý hơn (verify_select.py).
+
+        Trả về: list {"answer", "logprob_sum", "logprob_mean", "n_tokens"} theo thứ tự candidates.
+            logprob_sum  : tổng log-xác-suất (≤ 0); ưu tiên đáp án NGẮN (ít token thì ít số âm cộng vào)
+            logprob_mean : trung bình theo token; không thiên vị độ dài
+        """
+        torch = self.torch
+        if isinstance(image, (str, Path)):
+            image = Image.open(image)
+        image = image.convert("RGB")
+        if not candidates:
+            return []
+        n_prompt = self._encode(image, prompt)["input_ids"].shape[1]
+        user = {"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}
+        texts = [self.processor.apply_chat_template(
+            [user, {"role": "assistant", "content": [{"type": "text", "text": c}]}],
+            tokenize=False, add_generation_prompt=False) for c in candidates]
+
+        # Chấm CẢ NHÓM ứng viên trong một lần chạy (batch): nhanh gấp nhiều lần so với từng cái.
+        # Đệm (padding) bên PHẢI để phần prompt của mọi ứng viên nằm ở cùng vị trí 0..n_prompt-1.
+        tok = self.processor.tokenizer
+        old_side = tok.padding_side
+        tok.padding_side = "right"
+        try:
+            batch = self.processor(text=texts, images=[image] * len(texts), return_tensors="pt",
+                                   padding=True).to(self.input_device)
+        finally:
+            tok.padding_side = old_side
+        with torch.inference_mode():
+            logits = self.model(**batch).logits
+        # Chỉ giữ logits của phần ĐÁP ÁN rồi mới đổi sang float32: logits cả chuỗi (vài trăm token
+        # × 152.000 từ vựng × số ứng viên) quá lớn cho bộ nhớ GPU.
+        logprobs = torch.log_softmax(logits[:, n_prompt - 1:-1].float(), dim=-1)
+        targets = batch["input_ids"][:, n_prompt:]
+        mask = batch["attention_mask"][:, n_prompt:]
+        per_tok = logprobs.gather(2, targets.unsqueeze(2)).squeeze(2)
+
+        results = []
+        for i, cand in enumerate(candidates):
+            vals = []
+            for tok_id, lp, m in zip(targets[i].tolist(), per_tok[i].tolist(), mask[i].tolist()):
+                if not m:
+                    break                       # hết chuỗi thật, phần sau là đệm
+                vals.append(lp)
+                if tok_id in self.stop_ids:
+                    break                       # dừng sau token kết thúc (bỏ "\n" chat template thêm vào)
+            results.append({"answer": cand, "logprob_sum": round(sum(vals), 5),
+                            "logprob_mean": round(sum(vals) / max(1, len(vals)), 5), "n_tokens": len(vals)})
+        return results

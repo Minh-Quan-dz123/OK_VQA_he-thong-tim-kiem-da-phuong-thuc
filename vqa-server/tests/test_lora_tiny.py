@@ -132,3 +132,40 @@ def test_lora_hoc_duoc_va_sinh_duoc(setup):
     vlm.stop_ids = {proc.tokenizer.convert_tokens_to_ids("<|im_end|>")}
     out = vlm.generate(d / "2.jpg", ex[2]["prompt"])
     assert "raw_output" in out and out["n_answer_tokens"] >= 0
+
+
+def test_sinh_va_cham_ung_vien(setup):
+    """Chặng 12: generate_candidates (beam) và score_candidates chạy được với QwenVLM thật."""
+    proc, model, d = setup
+    from app.vlm import QwenVLM
+    vlm = object.__new__(QwenVLM)
+    vlm.s = type("S", (), {"max_new_tokens": 3})()
+    vlm.torch, vlm.processor, vlm.model = torch, proc, model.eval()
+    vlm.max_image_tokens, vlm.input_device = 10_000, torch.device("cpu")
+    vlm.image_token_id = proc.tokenizer.convert_tokens_to_ids("<|image_pad|>")
+    vlm.stop_ids = {proc.tokenizer.convert_tokens_to_ids("<|im_end|>")}
+    cands = vlm.generate_candidates(d / "1.jpg", "Question: What is this?", n=3)
+    assert 1 <= len(cands) <= 3 and len(set(c.lower() for c in cands)) == len(cands)
+    scores = vlm.score_candidates(d / "1.jpg", "Question: What is this?", ["cat", "okapi giraffe"])
+    assert [s["answer"] for s in scores] == ["cat", "okapi giraffe"]
+    assert all(s["logprob_sum"] <= 0 for s in scores)
+    assert scores[0]["n_tokens"] == 2 and scores[1]["n_tokens"] == 3    # từ + <|im_end|>
+    assert scores[1]["logprob_mean"] == pytest.approx(scores[1]["logprob_sum"] / 3, abs=1e-4)
+
+
+def test_cham_theo_batch_bang_cham_tung_cai(setup):
+    """Chấm cả nhóm (có đệm) phải ra ĐÚNG điểm như chấm riêng từng ứng viên."""
+    proc, model, d = setup
+    from app.vlm import QwenVLM
+    vlm = object.__new__(QwenVLM)
+    vlm.s = type("S", (), {"max_new_tokens": 3})()
+    vlm.torch, vlm.processor, vlm.model = torch, proc, model.eval()
+    vlm.max_image_tokens, vlm.input_device = 10_000, torch.device("cpu")
+    vlm.image_token_id = proc.tokenizer.convert_tokens_to_ids("<|image_pad|>")
+    vlm.stop_ids = {proc.tokenizer.convert_tokens_to_ids("<|im_end|>")}
+    cands = ["cat", "okapi giraffe", "the dog is related to the cat"]
+    together = vlm.score_candidates(d / "2.jpg", "Question: What is this?", cands)
+    alone = [vlm.score_candidates(d / "2.jpg", "Question: What is this?", [c])[0] for c in cands]
+    for a, b in zip(together, alone):
+        assert a["n_tokens"] == b["n_tokens"]
+        assert a["logprob_sum"] == pytest.approx(b["logprob_sum"], abs=1e-3)
