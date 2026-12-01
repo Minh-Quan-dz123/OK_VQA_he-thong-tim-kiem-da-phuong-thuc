@@ -1,5 +1,5 @@
 """
-scoring.py — Xếp hạng ứng viên và chấm điểm, dùng chung cho chế độ xem lại và chạy thật.
+scoring.py — Xếp hạng ứng viên (gọi thẳng code đã dùng khi chấm điểm).
 =======================================================================================
 
 Không viết lại công thức: gọi thẳng verify_select.candidate_score / select và

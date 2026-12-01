@@ -1,13 +1,7 @@
-# Demo có giao diện: OK-VQA miền động vật
+# Demo: OK-VQA miền động vật
 
-Giao diện web (Gradio) cho hệ thống cuối: **sinh ứng viên + kiểm chứng bằng đoạn văn** (chặng 12b),
-VQA Accuracy trên val 787 câu là **67.09**, Base 1 là **64.90**.
-
-| Thẻ | Làm gì | Cần gì |
-|---|---|---|
-| **Xem lại kết quả** | Duyệt 887 câu dev100 + val đã chạy: ảnh, đáp án Base 1 / hệ thống, bảng ứng viên có điểm, đoạn Wikipedia, P_hypo. Lọc theo "đổi và tốt hơn", "đổi và tệ hơn", "chọn sai dù có ứng viên đúng"... | Chỉ file trên laptop |
-| **Chạy thật** | Tải ảnh bất kỳ + gõ câu hỏi, hệ thống chạy đủ các bước từ đầu | GPU backend (Kaggle) + Retrieval Service (laptop) |
-| **Cách hoạt động** | Sơ đồ, công thức chọn đáp án, bảng kết quả | Không |
+Giao diện đơn giản: **tải ảnh lên, nhập câu hỏi (tiếng Anh), model trả lời**. Phía sau là hệ thống
+cuối của chặng 12b (VQA Accuracy val 67.09, Base 1 64.90).
 
 ## Sơ đồ chạy thật
 
@@ -27,35 +21,15 @@ laptop không có GPU.
 ## 1. Cài đặt (một lần, PowerShell ở thư mục gốc repo)
 
 ```powershell
-python -m venv demo/.venv
-demo/.venv/Scripts/Activate.ps1
+py -3.11 -m venv demo\.venv
+.\demo\.venv\Scripts\Activate.ps1
 pip install -r demo/requirements.txt
 python -m pytest demo/tests -q      # test_engine_tiny tự bỏ qua nếu không có torch
 ```
 
-## 2. Chế độ xem lại (không cần GPU)
+## 2. Chạy
 
-Cần các file đã có từ những chặng trước:
-
-| File | Từ đâu |
-|---|---|
-| `data/processed/eval/okvqa_animals_{val,dev100}.jsonl` | chặng 5 |
-| `data/raw/coco/...` (ảnh, theo trường `image_path`) | chặng 1 |
-| `data/kaggle/stage12b_output/candidates_rescored_{val,dev100}.jsonl` | output Kaggle chặng 12b |
-| `data/processed/contexts/contexts_adv2_{val,dev100}.jsonl` (không bắt buộc) | chặng 7 |
-| `data/kaggle/hyde_output/hyde_{val,dev100}.jsonl` (không bắt buộc) | chặng 6 |
-
-```powershell
-python demo/app.py
-```
-
-Mở http://127.0.0.1:7860. Thẻ điểm tổng tự tính lại từ file và báo **Khớp** nếu ra đúng 64.90 → 67.09.
-File để chỗ khác thì chỉ đường bằng biến môi trường: `DEMO_EVAL_DIR`, `DEMO_CANDIDATES_DIR`,
-`DEMO_CONTEXTS_DIR`, `DEMO_HYDE_DIR`, `DEMO_IMAGES_ROOT`.
-
-## 3. Chế độ chạy thật
-
-### 3a. Đóng gói GPU backend (laptop, một lần)
+### 2a. Đóng gói GPU backend (laptop, một lần)
 
 ```powershell
 python demo/tools/export_demo_backend.py
@@ -64,7 +38,7 @@ python demo/tools/export_demo_backend.py
 Tạo `data/kaggle/okvqa_demo_backend.zip`, upload lên Kaggle thành Dataset **okvqa-demo-backend**.
 Cấu hình (model, revision, prompt) được đọc từ chính các gói chặng 6, 9, 11, 12, không gõ tay.
 
-### 3b. Bật GPU backend (Kaggle)
+### 2b. Bật GPU backend (Kaggle)
 
 1. Mở `demo/kaggle/okvqa_demo_backend.ipynb` trên Kaggle.
 2. Settings: Accelerator **GPU T4 x2**, **Internet on**.
@@ -80,7 +54,7 @@ Cấu hình (model, revision, prompt) được đọc từ chính các gói ch�
 Hết bộ nhớ GPU ở cell 2: đặt `SHARE_HYDE = True` (HyDE dùng luôn Qwen 7B, không nạp 3B). Chạy được,
 nhưng P_hypo khác chặng 6 nên đoạn văn truy hồi có thể khác lúc báo cáo.
 
-### 3c. Bật Retrieval Service (laptop, cửa sổ PowerShell riêng)
+### 2c. Bật Retrieval Service (laptop, cửa sổ PowerShell riêng)
 
 ```powershell
 docker compose up -d                  # Qdrant + PostgreSQL
@@ -91,7 +65,7 @@ uvicorn app.main:app --app-dir retrieval-service --port 8002
 Giữ reranker (không đặt `LOAD_RERANKER=false`): adv2 là Hybrid **+ Rerank**. Thiếu reranker thì app
 vẫn chạy, nhưng báo rõ adv2 đang dùng tạm kết quả chưa rerank.
 
-### 3d. Bật giao diện
+### 2d. Bật giao diện
 
 ```powershell
 $env:DEMO_BACKEND_URL="https://....trycloudflare.com"   # dán từ cell 4
@@ -99,9 +73,7 @@ $env:DEMO_BACKEND_TOKEN="...."
 python demo/app.py
 ```
 
-Thẻ **Chạy thật** → **Kiểm tra kết nối** (cả hai phải "sẵn sàng") → chọn ảnh, gõ câu hỏi tiếng Anh →
-**Trả lời**. Mỗi câu mất khoảng 20–40 giây. Nút **Chạy thật câu này** ở thẻ Xem lại chép ảnh + câu hỏi
-sang để so kết quả chạy thật với kết quả có sẵn.
+Mở http://127.0.0.1:7860, chọn ảnh, gõ câu hỏi, bấm Submit. Mỗi câu mất khoảng 20–40 giây.
 
 ### Thử đường ống mà không cần Kaggle
 
@@ -116,12 +88,10 @@ $env:DEMO_BACKEND_URL="http://127.0.0.1:8010"; python demo/app.py
 
 | Đường dẫn | Vai trò |
 |---|---|
-| `app.py` | Giao diện Gradio |
-| `ui_render.py` | Dựng HTML: thẻ đáp án, bảng ứng viên, đoạn văn |
-| `core/settings.py` | Đường dẫn dữ liệu + cấu hình cuối (adv2, tổng, λ = 0.1) |
+| `app.py` | Giao diện Gradio (ảnh + câu hỏi -> trả lời) |
+| `core/settings.py` | Cấu hình cuối (adv2, tổng, λ = 0.1) |
 | `core/scoring.py` | Xếp hạng ứng viên (gọi thẳng `verify_select`), chấm VQA |
-| `core/replay.py` | Chế độ xem lại |
-| `core/live.py` | Chế độ chạy thật: gọi GPU backend + Retrieval Service |
+| `core/live.py` | Gọi GPU backend + Retrieval Service |
 | `backend/engine.py` | Một câu hỏi qua đủ các bước (chạy trên Kaggle) |
 | `backend/server.py` | API `/health`, `/hyde`, `/answer` + mã truy cập |
 | `backend/mock.py` | Model giả để thử trên laptop |
