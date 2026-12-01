@@ -250,8 +250,10 @@ class QwenVLM:
                 cands.append(ans.strip())
         return cands
 
-    def score_candidates(self, image, prompt: str, candidates: list[str]) -> list[dict]:
-        """Model gán bao nhiêu xác suất cho TỪNG ứng viên làm câu trả lời của prompt này?
+    def _score_batch(self, image, prompt: str, candidates: list[str]) -> list[dict]:
+        """(Dùng bên trong score_candidates) Chấm MỘT nhóm chuỗi đáp án trong một lần chạy model.
+
+        Model gán bao nhiêu xác suất cho TỪNG ứng viên làm câu trả lời của prompt này?
 
         Với mỗi ứng viên c, đưa vào model chuỗi [prompt][assistant: c <|im_end|>] (teacher forcing) và
         đọc log-xác-suất model gán cho từng token của c, kể cả token kết thúc. Tính token kết thúc để
@@ -306,4 +308,50 @@ class QwenVLM:
                     break                       # dừng sau token kết thúc (bỏ "\n" chat template thêm vào)
             results.append({"answer": cand, "logprob_sum": round(sum(vals), 5),
                             "logprob_mean": round(sum(vals) / max(1, len(vals)), 5), "n_tokens": len(vals)})
+        return results
+
+    @staticmethod
+    def case_variants(answer: str) -> list[str]:
+        """Các cách viết hoa / thường của một đáp án: nguyên gốc, viết thường hết, hoa chữ cái đầu.
+
+        Vì sao cần (chặng 12b)? Khi CÓ đoạn văn, Qwen 7B viết hoa chữ cái đầu ở 89% câu trả lời
+        ("Sparrow"), còn khi KHÔNG có đoạn văn chỉ 2% ("sparrow"). Nếu chỉ chấm "sparrow", model bị
+        "phạt" khi có đoạn văn chỉ vì kiểu chữ, và phép kiểm chứng đo nhầm kiểu chữ thay vì nội dung.
+        Cách chấm VQA Accuracy chuyển hết về chữ thường, nên kiểu chữ không làm đổi điểm.
+        """
+        a = answer.strip()
+        variants = [a, a.lower(), a[:1].upper() + a[1:].lower() if a else a]
+        out = []
+        for v in variants:
+            if v and v not in out:
+                out.append(v)
+        return out
+
+    def score_candidates(self, image, prompt: str, candidates: list[str], case_insensitive: bool = False,
+                         batch_size: int = 8) -> list[dict]:
+        """Chấm log-xác-suất của từng ứng viên (xem _score_batch), có thể bỏ qua khác biệt kiểu chữ.
+
+        Tham số:
+            case_insensitive : True -> chấm mọi kiểu chữ của ứng viên (case_variants), lấy kiểu có
+                               tổng log-xác-suất CAO NHẤT. Tức là hỏi model: "em có tin đáp án này
+                               không, viết hoa hay thường tùy em?"
+            batch_size       : số chuỗi tối đa mỗi lần chạy model. Mỗi chuỗi chứa lại ~250 token ảnh,
+                               nên nhóm quá lớn dễ hết bộ nhớ GPU với model 7B.
+
+        Trả về: list {"answer", "logprob_sum", "logprob_mean", "n_tokens", "variant"} theo thứ tự candidates;
+                "variant" là kiểu chữ được chọn.
+        """
+        if not candidates:
+            return []
+        groups = [self.case_variants(c) if case_insensitive else [c] for c in candidates]
+        flat = [v for g in groups for v in g]
+        scored = []
+        for i in range(0, len(flat), batch_size):
+            scored.extend(self._score_batch(image, prompt, flat[i:i + batch_size]))
+        results, k = [], 0
+        for cand, g in zip(candidates, groups):
+            part = scored[k:k + len(g)]
+            k += len(g)
+            best = max(part, key=lambda x: x["logprob_sum"])
+            results.append({**best, "answer": cand, "variant": best["answer"]})
         return results

@@ -169,3 +169,24 @@ def test_cham_theo_batch_bang_cham_tung_cai(setup):
     for a, b in zip(together, alone):
         assert a["n_tokens"] == b["n_tokens"]
         assert a["logprob_sum"] == pytest.approx(b["logprob_sum"], abs=1e-3)
+
+
+def test_cham_khong_phan_biet_kieu_chu(setup):
+    """Chặng 12b: case_insensitive lấy kiểu chữ có điểm cao nhất, và không thấp hơn chấm nguyên gốc."""
+    proc, model, d = setup
+    from app.vlm import QwenVLM
+    assert QwenVLM.case_variants("german Shepherd") == ["german Shepherd", "german shepherd", "German shepherd"]
+    assert QwenVLM.case_variants("cat") == ["cat", "Cat"]
+    vlm = object.__new__(QwenVLM)
+    vlm.s = type("S", (), {"max_new_tokens": 3})()
+    vlm.torch, vlm.processor, vlm.model = torch, proc, model.eval()
+    vlm.max_image_tokens, vlm.input_device = 10_000, torch.device("cpu")
+    vlm.image_token_id = proc.tokenizer.convert_tokens_to_ids("<|image_pad|>")
+    vlm.stop_ids = {proc.tokenizer.convert_tokens_to_ids("<|im_end|>")}
+    cands = ["cat", "okapi giraffe", "dog"]
+    plain = vlm.score_candidates(d / "1.jpg", "Question: What is this?", cands)
+    ci = vlm.score_candidates(d / "1.jpg", "Question: What is this?", cands, case_insensitive=True, batch_size=2)
+    assert [x["answer"] for x in ci] == cands
+    for p, c in zip(plain, ci):
+        assert c["logprob_sum"] >= p["logprob_sum"] - 1e-4
+        assert c["variant"].lower() == c["answer"].lower()
