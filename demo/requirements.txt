@@ -1,0 +1,8 @@
+# Giao diện demo (laptop). Không cần torch: model chạy trên Kaggle.
+gradio>=6.0,<7
+httpx
+pillow
+fastapi
+uvicorn
+python-multipart
+pytest

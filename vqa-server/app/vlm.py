@@ -112,7 +112,12 @@ class QwenVLM:
         if s.device == "auto":
             # device_map="auto": CHIA model ra nhiều GPU (ví dụ 2 GPU T4 trên Kaggle).
             # Chỉ cần khi model quá lớn cho một GPU, ví dụ chạy float32 (~15GB) trên T4 16GB.
-            self.model = ModelClass.from_pretrained(local, dtype=dtype, device_map="auto")
+            # max_memory (không bắt buộc, ví dụ {0: "5GiB", 1: "11GiB"}): giới hạn phần model đặt lên
+            # từng GPU, để chừa chỗ cho model khác trên cùng máy (bản demo chạy thật: 7B + 3B + BGE-M3).
+            extra = {}
+            if getattr(s, "max_memory", None):
+                extra["max_memory"] = s.max_memory
+            self.model = ModelClass.from_pretrained(local, dtype=dtype, device_map="auto", **extra)
         else:
             self.model = ModelClass.from_pretrained(local, dtype=dtype).to(s.device)
         # Thiết bị chứa lớp ĐẦU TIÊN của model: dữ liệu đầu vào phải được đưa tới đây
