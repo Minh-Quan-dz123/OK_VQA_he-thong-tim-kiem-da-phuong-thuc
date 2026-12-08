@@ -1,0 +1,5511 @@
+[
+  {
+    "question_id": 1435,
+    "base1": "sparrow",
+    "pred": "sparrow",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 40115,
+    "base1": "no",
+    "pred": "no",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 55775,
+    "base1": "cat",
+    "pred": "cat",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 59925,
+    "base1": "merino",
+    "pred": "merino",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 60055,
+    "base1": "8 inches",
+    "pred": "8 inches",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 71085,
+    "base1": "memory",
+    "pred": "memory",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 75665,
+    "base1": "africa",
+    "pred": "africa",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 95535,
+    "base1": "cardinal",
+    "pred": "cardinal",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 104495,
+    "base1": "ivory",
+    "pred": "ivory",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 113645,
+    "base1": "yosemite",
+    "pred": "yosemite",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 115525,
+    "base1": "run",
+    "pred": "run",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 116965,
+    "base1": "husky",
+    "pred": "husky",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 144705,
+    "base1": "too big",
+    "pred": "too big",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 146815,
+    "base1": "10 years",
+    "pred": "10 years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 150855,
+    "base1": "pond",
+    "pred": "pond",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 161645,
+    "base1": "collie",
+    "pred": "collie",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 179845,
+    "base1": "brazil",
+    "pred": "brazil",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 181495,
+    "base1": "spca",
+    "pred": "spca",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 206085,
+    "base1": "cloth",
+    "pred": "cloth",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 209725,
+    "base1": "polar",
+    "pred": "polar",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 210885,
+    "base1": "wool sweater",
+    "pred": "wool sweater",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 219945,
+    "base1": "grass",
+    "pred": "grass",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 229695,
+    "base1": "giraffe",
+    "pred": "giraffe",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 234115,
+    "base1": "herd",
+    "pred": "herd",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 239815,
+    "base1": "stripes",
+    "pred": "stripes",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 242605,
+    "base1": "show",
+    "pred": "show",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 244585,
+    "base1": "fence",
+    "pred": "fence",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 261595,
+    "base1": "ursa major",
+    "pred": "ursa major",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 263235,
+    "base1": "zoo",
+    "pred": "zoo",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 269425,
+    "base1": "4",
+    "pred": "4",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 270755,
+    "base1": "calico",
+    "pred": "calico",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 288745,
+    "base1": "pet store",
+    "pred": "pet store",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 293935,
+    "base1": "hound",
+    "pred": "retriever",
+    "acc": 0.6,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 309675,
+    "base1": "leopard",
+    "pred": "leopard",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 310495,
+    "base1": "golden retriever",
+    "pred": "golden retriever",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 313225,
+    "base1": "swan",
+    "pred": "swan",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 317455,
+    "base1": "spaniel",
+    "pred": "spaniel",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 318935,
+    "base1": "15 years",
+    "pred": "15 years",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 319935,
+    "base1": "defense",
+    "pred": "defense",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 327245,
+    "base1": "15 feet",
+    "pred": "15 feet",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 350745,
+    "base1": "cat food",
+    "pred": "cat food",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 351955,
+    "base1": "seagull",
+    "pred": "seagull",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 356725,
+    "base1": "dalmation",
+    "pred": "greyhound",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 358075,
+    "base1": "elephant trainer",
+    "pred": "elephant trainer",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 369425,
+    "base1": "cat food",
+    "pred": "cat food",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 371195,
+    "base1": "tags",
+    "pred": "tags",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 376755,
+    "base1": "germany",
+    "pred": "germany",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 377055,
+    "base1": "robin",
+    "pred": "robin",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 389195,
+    "base1": "north america",
+    "pred": "north america",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 412715,
+    "base1": "blue",
+    "pred": "blue",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 418675,
+    "base1": "robin",
+    "pred": "robin",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 422795,
+    "base1": "oxpecker",
+    "pred": "oxpecker",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 433455,
+    "base1": "smell",
+    "pred": "smell",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 436105,
+    "base1": "4",
+    "pred": "4",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 436805,
+    "base1": "beef",
+    "pred": "beef",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 447325,
+    "base1": "woodpecker",
+    "pred": "woodpecker",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 449645,
+    "base1": "grass",
+    "pred": "grass",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 455355,
+    "base1": "z",
+    "pred": "z",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 457105,
+    "base1": "tusks",
+    "pred": "tusks",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 463275,
+    "base1": "horn",
+    "pred": "horn",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 484195,
+    "base1": "domestic",
+    "pred": "domestic",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 485555,
+    "base1": "race",
+    "pred": "Arabian",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 504115,
+    "base1": "arabian",
+    "pred": "arabian",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 513045,
+    "base1": "cow",
+    "pred": "cow",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 513095,
+    "base1": "standing",
+    "pred": "standing",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 524705,
+    "base1": "fair",
+    "pred": "fair",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 526385,
+    "base1": "very big",
+    "pred": "very big",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 531205,
+    "base1": "yellowstone",
+    "pred": "yellowstone",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 539075,
+    "base1": "lion",
+    "pred": "lions",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 543405,
+    "base1": "kitten",
+    "pred": "kitten",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 547185,
+    "base1": "india",
+    "pred": "india",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 552995,
+    "base1": "flock",
+    "pred": "flock",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 561585,
+    "base1": "toxoplasmosis",
+    "pred": "toxoplasmosis",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 573455,
+    "base1": "giraffe",
+    "pred": "giraffe",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 577035,
+    "base1": "poodle",
+    "pred": "poodle",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 581465,
+    "base1": "wool sweater",
+    "pred": "wool sweater",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 581945,
+    "base1": "north",
+    "pred": "north",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 602025,
+    "base1": "collie",
+    "pred": "collie",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 607925,
+    "base1": "dirty",
+    "pred": "dirty",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 608235,
+    "base1": "flying",
+    "pred": "flying",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 618365,
+    "base1": "worms",
+    "pred": "fish",
+    "acc": 1.0,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 619435,
+    "base1": "60 years",
+    "pred": "60 years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 622985,
+    "base1": "overfed",
+    "pred": "overfed",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 623535,
+    "base1": "millions of years",
+    "pred": "millions of years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 623985,
+    "base1": "6 weeks",
+    "pred": "6 weeks",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 633285,
+    "base1": "pony",
+    "pred": "clydesdale",
+    "acc": 1.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 634805,
+    "base1": "seagull",
+    "pred": "seagull",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 639735,
+    "base1": "12 years",
+    "pred": "12 years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 640165,
+    "base1": "crow",
+    "pred": "crow",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 654335,
+    "base1": "sneakers",
+    "pred": "sneakers",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 671225,
+    "base1": "metal",
+    "pred": "metal",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 671255,
+    "base1": "riding",
+    "pred": "riding",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 673425,
+    "base1": "sparrow",
+    "pred": "sparrow",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 675325,
+    "base1": "chihuahua",
+    "pred": "chihuahua",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 684905,
+    "base1": "desert",
+    "pred": "desert",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 703345,
+    "base1": "milk",
+    "pred": "milk",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 703535,
+    "base1": "cats",
+    "pred": "cats",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 705285,
+    "base1": "leggings",
+    "pred": "leggings",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 706855,
+    "base1": "drink",
+    "pred": "drink",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 709435,
+    "base1": "africa",
+    "pred": "africa",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 747985,
+    "base1": "stork",
+    "pred": "stork",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 752165,
+    "base1": "laying down",
+    "pred": "laying down",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 752835,
+    "base1": "great dane",
+    "pred": "great dane",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 754795,
+    "base1": "hot",
+    "pred": "tropical",
+    "acc": 0.0,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 756115,
+    "base1": "summer",
+    "pred": "summer",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 757195,
+    "base1": "seed",
+    "pred": "seed",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 763105,
+    "base1": "food",
+    "pred": "food",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 765885,
+    "base1": "persian",
+    "pred": "siamese",
+    "acc": 1.0,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 766195,
+    "base1": "news",
+    "pred": "news",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 768665,
+    "base1": "horse",
+    "pred": "horse",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 774795,
+    "base1": "south africa",
+    "pred": "south africa",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 784265,
+    "base1": "panther",
+    "pred": "panther",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 784955,
+    "base1": "rug",
+    "pred": "rug",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 785225,
+    "base1": "sheep",
+    "pred": "sheep",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 793805,
+    "base1": "horseback riding",
+    "pred": "horseback riding",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 806665,
+    "base1": "pet store",
+    "pred": "pet store",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 836565,
+    "base1": "bull",
+    "pred": "bull",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 846435,
+    "base1": "good",
+    "pred": "good",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 846436,
+    "base1": "tusk",
+    "pred": "tusk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 849805,
+    "base1": "collie",
+    "pred": "collie",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 851625,
+    "base1": "rectangle",
+    "pred": "rectangle",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 859265,
+    "base1": "omnivore",
+    "pred": "omnivore",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 861685,
+    "base1": "litter box",
+    "pred": "litter box",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 863175,
+    "base1": "race",
+    "pred": "racing",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 866155,
+    "base1": "ewe",
+    "pred": "ewe",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 887485,
+    "base1": "stone",
+    "pred": "stone",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 891215,
+    "base1": "neck",
+    "pred": "neck",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 894305,
+    "base1": "garfield",
+    "pred": "garfield",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 900625,
+    "base1": "lou dobbs",
+    "pred": "lou dobbs",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 921455,
+    "base1": "cattle",
+    "pred": "cattle",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 941405,
+    "base1": "lab",
+    "pred": "German Shepherd",
+    "acc": 1.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 943365,
+    "base1": "calico",
+    "pred": "calico",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 943555,
+    "base1": "zoo",
+    "pred": "zoo",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 943765,
+    "base1": "turtle bed",
+    "pred": "pillow",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 949225,
+    "base1": "mouth",
+    "pred": "mouth",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 949265,
+    "base1": "dora",
+    "pred": "dora",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 964595,
+    "base1": "duck",
+    "pred": "duck",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 973625,
+    "base1": "grass",
+    "pred": "grass",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 982615,
+    "base1": "Passeridae",
+    "pred": "Passeridae",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 984165,
+    "base1": "grazing",
+    "pred": "grazing",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 986745,
+    "base1": "woodpecker",
+    "pred": "woodpecker",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 990265,
+    "base1": "Dolly",
+    "pred": "Dolly",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 995435,
+    "base1": "leash",
+    "pred": "leash",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 999965,
+    "base1": "fetch",
+    "pred": "fetch",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1000005,
+    "base1": "tabby",
+    "pred": "tabby",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 1008115,
+    "base1": "seagull",
+    "pred": "seagull",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1012655,
+    "base1": "black",
+    "pred": "black",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 1026655,
+    "base1": "very tall",
+    "pred": "10 feet",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1029125,
+    "base1": "african",
+    "pred": "african",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 1040025,
+    "base1": "moo",
+    "pred": "moo",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1041085,
+    "base1": "robin",
+    "pred": "pigeon",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1041195,
+    "base1": "Thanksgiving",
+    "pred": "Thanksgiving",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1046855,
+    "base1": "arabian",
+    "pred": "arabian",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 1047015,
+    "base1": "vegetarian",
+    "pred": "vegetarian",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1054325,
+    "base1": "north",
+    "pred": "north",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1064535,
+    "base1": "Horses",
+    "pred": "Horses",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1080885,
+    "base1": "15 months",
+    "pred": "15 months",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1081295,
+    "base1": "cherry blossom",
+    "pred": "cherry blossom",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1082445,
+    "base1": "pirate",
+    "pred": "pirate",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1083155,
+    "base1": "beagle",
+    "pred": "beagle",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1089825,
+    "base1": "blue and white bird",
+    "pred": "blue bird",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1090555,
+    "base1": "9",
+    "pred": "9",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1098735,
+    "base1": "africa",
+    "pred": "africa",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1099075,
+    "base1": "temperate",
+    "pred": "temperate",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1107595,
+    "base1": "leaves",
+    "pred": "leaves",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1110545,
+    "base1": "7",
+    "pred": "7",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1111175,
+    "base1": "Cuckoo",
+    "pred": "Cormorant",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1113765,
+    "base1": "grass",
+    "pred": "grass",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1115485,
+    "base1": "canine",
+    "pred": "canine",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1120855,
+    "base1": "Arabian",
+    "pred": "Arabian",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1125735,
+    "base1": "color",
+    "pred": "fur color",
+    "acc": 0.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1132715,
+    "base1": "terrier",
+    "pred": "chihuahua",
+    "acc": 0.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1144205,
+    "base1": "Herbivore",
+    "pred": "Herbivore",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1147105,
+    "base1": "merino",
+    "pred": "merino",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1153005,
+    "base1": "DANGER",
+    "pred": "DANGER",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1172375,
+    "base1": "finch",
+    "pred": "finch",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1185845,
+    "base1": "drink water",
+    "pred": "safety",
+    "acc": 0.0,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 1200075,
+    "base1": "angus",
+    "pred": "angus",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1201295,
+    "base1": "tabby",
+    "pred": "tabby",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 1212425,
+    "base1": "fire engine",
+    "pred": "fire engine",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 1220075,
+    "base1": "resting",
+    "pred": "resting",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1240025,
+    "base1": "milk",
+    "pred": "milk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1240135,
+    "base1": "25 years",
+    "pred": "25 years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1241165,
+    "base1": "meow",
+    "pred": "meow",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1246645,
+    "base1": "colt",
+    "pred": "colt",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 1251075,
+    "base1": "pug",
+    "pred": "pug",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1254055,
+    "base1": "collie",
+    "pred": "collie",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 1258065,
+    "base1": "black",
+    "pred": "black",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1258505,
+    "base1": "pan",
+    "pred": "pan",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 1261235,
+    "base1": "alaska",
+    "pred": "alaska",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1267015,
+    "base1": "willow",
+    "pred": "willow",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1275765,
+    "base1": "paint",
+    "pred": "paint",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1277815,
+    "base1": "shelter",
+    "pred": "shelter",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1279205,
+    "base1": "summer",
+    "pred": "summer",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1288495,
+    "base1": "trunk",
+    "pred": "trunk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1291875,
+    "base1": "leash",
+    "pred": "leash",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1314535,
+    "base1": "elephant",
+    "pred": "elephant",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1323895,
+    "base1": "jack russell",
+    "pred": "jack russell",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1330615,
+    "base1": "cow",
+    "pred": "cow",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1340345,
+    "base1": "oak",
+    "pred": "oak",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1341195,
+    "base1": "herd",
+    "pred": "herd",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1350765,
+    "base1": "blue jay",
+    "pred": "blue jay",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1351165,
+    "base1": "golden retriever",
+    "pred": "golden retriever",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 1357485,
+    "base1": "pomeranian",
+    "pred": "pomeranian",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1362505,
+    "base1": "stripes",
+    "pred": "stripes",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1367405,
+    "base1": "farm",
+    "pred": "farm",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1375075,
+    "base1": "40%",
+    "pred": "50",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1376195,
+    "base1": "crane",
+    "pred": "crane",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1380835,
+    "base1": "herd sheep",
+    "pred": "herd sheep",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1384465,
+    "base1": "milk",
+    "pred": "milk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1414685,
+    "base1": "brown",
+    "pred": "brown",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 1416345,
+    "base1": "1930s",
+    "pred": "1930s",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1421895,
+    "base1": "toys r us",
+    "pred": "toys r us",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1423185,
+    "base1": "hay",
+    "pred": "hay",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1424545,
+    "base1": "cat",
+    "pred": "cat",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1434185,
+    "base1": "beef",
+    "pred": "beef",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1454395,
+    "base1": "salmon",
+    "pred": "salmon",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1460425,
+    "base1": "zookeeper",
+    "pred": "zoo keeper",
+    "acc": 0.5999999999999999,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1474985,
+    "base1": "flock",
+    "pred": "flock",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1477125,
+    "base1": "hay",
+    "pred": "hay",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1482725,
+    "base1": "16",
+    "pred": "16",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 1495685,
+    "base1": "poodle",
+    "pred": "poodle",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1499095,
+    "base1": "catch fish",
+    "pred": "catch fish",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1515165,
+    "base1": "seagull",
+    "pred": "seagull",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1539735,
+    "base1": "1",
+    "pred": "1",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1545845,
+    "base1": "brown",
+    "pred": "brown",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1547015,
+    "base1": "mouse",
+    "pred": "mouse",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1552915,
+    "base1": "0",
+    "pred": "0",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 1558855,
+    "base1": "seagull",
+    "pred": "seagull",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1559746,
+    "base1": "cat food",
+    "pred": "cat food",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 1569995,
+    "base1": "long neck",
+    "pred": "long neck",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1570995,
+    "base1": "west",
+    "pred": "west",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1571705,
+    "base1": "high",
+    "pred": "high",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1581275,
+    "base1": "pet store",
+    "pred": "pet store",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1611445,
+    "base1": "canis lupus familiaris",
+    "pred": "canis lupus familiaris",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 1615575,
+    "base1": "collar",
+    "pred": "collar",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1631555,
+    "base1": "600 million",
+    "pred": "600 million",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1636665,
+    "base1": "blindness",
+    "pred": "blindness",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 1637285,
+    "base1": "cat food",
+    "pred": "cat food",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 1644975,
+    "base1": "north america",
+    "pred": "north america",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1653365,
+    "base1": "neck",
+    "pred": "neck",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1662595,
+    "base1": "seeds",
+    "pred": "seeds",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1679025,
+    "base1": "toucan",
+    "pred": "toucan",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1679935,
+    "base1": "hay",
+    "pred": "hay",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1683755,
+    "base1": "cat",
+    "pred": "cat",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 1684165,
+    "base1": "cardinal",
+    "pred": "cardinal",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1685625,
+    "base1": "berries",
+    "pred": "berries",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1693475,
+    "base1": "terrier",
+    "pred": "terrier",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1702785,
+    "base1": "boxer",
+    "pred": "boxer",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1706385,
+    "base1": "water",
+    "pred": "water",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1708935,
+    "base1": "square",
+    "pred": "square",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1715245,
+    "base1": "foal",
+    "pred": "foal",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1724915,
+    "base1": "african",
+    "pred": "african",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1731425,
+    "base1": "leaves",
+    "pred": "leaves",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1733505,
+    "base1": "spaniel",
+    "pred": "shih tzu",
+    "acc": 0.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1743635,
+    "base1": "february",
+    "pred": "february",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1744235,
+    "base1": "flock",
+    "pred": "flock",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1744575,
+    "base1": "wild",
+    "pred": "wild",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1760785,
+    "base1": "border collie",
+    "pred": "border collie",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1762265,
+    "base1": "zoo",
+    "pred": "zoo",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1765275,
+    "base1": "seagull",
+    "pred": "seagull",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1766295,
+    "base1": "spine",
+    "pred": "spine",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1774865,
+    "base1": "foil",
+    "pred": "aluminum foil",
+    "acc": 0.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1784355,
+    "base1": "nursing",
+    "pred": "nursing",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 1789945,
+    "base1": "oak",
+    "pred": "oak",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1795585,
+    "base1": "savannah",
+    "pred": "savannah",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1799545,
+    "base1": "tweety bird",
+    "pred": "tweety",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1815865,
+    "base1": "tuxedo",
+    "pred": "tuxedo",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1816015,
+    "base1": "worms",
+    "pred": "worms",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1831145,
+    "base1": "lay eggs",
+    "pred": "lay eggs",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1833905,
+    "base1": "female",
+    "pred": "female",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1836755,
+    "base1": "control",
+    "pred": "control",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1839495,
+    "base1": "bamboo",
+    "pred": "bamboo",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1846135,
+    "base1": "traditional",
+    "pred": "extensive",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1853665,
+    "base1": "farm",
+    "pred": "farm",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1857745,
+    "base1": "herd",
+    "pred": "herd",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1858375,
+    "base1": "tusks",
+    "pred": "tusks",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1891525,
+    "base1": "army",
+    "pred": "army",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1931215,
+    "base1": "many",
+    "pred": "many",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 1943135,
+    "base1": "marilyn monroe",
+    "pred": "marilyn monroe",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1944205,
+    "base1": "listening",
+    "pred": "listening",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1962445,
+    "base1": "20 years",
+    "pred": "20 years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1967065,
+    "base1": "20 years",
+    "pred": "20 years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1970975,
+    "base1": "chihuahua",
+    "pred": "chihuahua",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1971115,
+    "base1": "bird",
+    "pred": "bird",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 1976525,
+    "base1": "parakeet",
+    "pred": "parakeet",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 1998495,
+    "base1": "horse",
+    "pred": "horse",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2002175,
+    "base1": "1 year",
+    "pred": "2 years",
+    "acc": 0.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2004925,
+    "base1": "mug",
+    "pred": "mug",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2006995,
+    "base1": "angus",
+    "pred": "angus",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2019185,
+    "base1": "wolf",
+    "pred": "wolf",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2020935,
+    "base1": "holstein",
+    "pred": "holstein",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2022755,
+    "base1": "right",
+    "pred": "right",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 2026565,
+    "base1": "100 years",
+    "pred": "100 years",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2029265,
+    "base1": "seagulls",
+    "pred": "seagulls",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2048215,
+    "base1": "black and white",
+    "pred": "black and white",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2054515,
+    "base1": "zoo",
+    "pred": "zoo",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2058345,
+    "base1": "collie",
+    "pred": "collie",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2058545,
+    "base1": "shiba inu",
+    "pred": "chihuahua",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2068315,
+    "base1": "boxer",
+    "pred": "boxer",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 2070565,
+    "base1": "river",
+    "pred": "river",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 2082365,
+    "base1": "golden retriever",
+    "pred": "golden retriever",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2092895,
+    "base1": "bulldog",
+    "pred": "bulldog",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2096135,
+    "base1": "england",
+    "pred": "england",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2097285,
+    "base1": "south",
+    "pred": "south",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 2100995,
+    "base1": "wicker",
+    "pred": "wicker",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2104085,
+    "base1": "carriage",
+    "pred": "carriage",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2109805,
+    "base1": "daytime",
+    "pred": "afternoon",
+    "acc": 1.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2134325,
+    "base1": "summer",
+    "pred": "summer",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2137585,
+    "base1": "mountain",
+    "pred": "mountain",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2147535,
+    "base1": "nothing",
+    "pred": "nothing",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2157815,
+    "base1": "0.17 ounces",
+    "pred": "0.17 ounces",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2189245,
+    "base1": "calico",
+    "pred": "calico",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2197925,
+    "base1": "nile",
+    "pred": "nile",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2203445,
+    "base1": "zebra",
+    "pred": "zebra",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2222355,
+    "base1": "fish",
+    "pred": "fish",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2223175,
+    "base1": "chihuahua",
+    "pred": "chihuahua",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2224075,
+    "base1": "no spots",
+    "pred": "beak",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2230055,
+    "base1": "cow and calf",
+    "pred": "cow and calf",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2235545,
+    "base1": "pelican",
+    "pred": "pelican",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2237665,
+    "base1": "farmer",
+    "pred": "farmer",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 2247775,
+    "base1": "trunk",
+    "pred": "trunk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2274285,
+    "base1": "sleeping",
+    "pred": "sleeping",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 2278985,
+    "base1": "brown",
+    "pred": "clydesdale",
+    "acc": 1.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2283095,
+    "base1": "rottweiler",
+    "pred": "rottweiler",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2297535,
+    "base1": "leaves",
+    "pred": "leaves",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2302205,
+    "base1": "feed",
+    "pred": "feed",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 2305015,
+    "base1": "pet store",
+    "pred": "pet store",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2315805,
+    "base1": "holstein",
+    "pred": "holstein",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 2317585,
+    "base1": "barn",
+    "pred": "barn",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2319425,
+    "base1": "south african",
+    "pred": "south african",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2319985,
+    "base1": "cat food",
+    "pred": "cat food",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2335535,
+    "base1": "18 feet",
+    "pred": "18 feet",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2336605,
+    "base1": "aluminum",
+    "pred": "aluminum",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 2356925,
+    "base1": "longhorn",
+    "pred": "longhorn",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2358575,
+    "base1": "pasture",
+    "pred": "pasture",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2359025,
+    "base1": "squirrel",
+    "pred": "squirrel",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2361625,
+    "base1": "cats",
+    "pred": "cats",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2369045,
+    "base1": "wolf",
+    "pred": "wolf",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2379175,
+    "base1": "siamese",
+    "pred": "siamese",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2382725,
+    "base1": "african",
+    "pred": "african",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2403015,
+    "base1": "longhorn",
+    "pred": "longhorn",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2404175,
+    "base1": "fish",
+    "pred": "fish",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2414535,
+    "base1": "19th",
+    "pred": "19th",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2421005,
+    "base1": "lion",
+    "pred": "lion",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2441675,
+    "base1": "beef",
+    "pred": "beef",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2460645,
+    "base1": "cow",
+    "pred": "cow",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 2466725,
+    "base1": "calf",
+    "pred": "calf",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2482975,
+    "base1": "45 mph",
+    "pred": "40 mph",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2495995,
+    "base1": "glass",
+    "pred": "glass",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2506805,
+    "base1": "crane",
+    "pred": "crane",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2517415,
+    "base1": "arabian",
+    "pred": "arabian",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2522165,
+    "base1": "llama",
+    "pred": "llama",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2525735,
+    "base1": "mouse",
+    "pred": "mouse",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2533625,
+    "base1": "farm",
+    "pred": "farm",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2536075,
+    "base1": "woodpecker",
+    "pred": "woodpecker",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2538255,
+    "base1": "flowers",
+    "pred": "flowers",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2546095,
+    "base1": "50 lbs",
+    "pred": "50 lbs",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2552445,
+    "base1": "companionship",
+    "pred": "companionship",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2556625,
+    "base1": "arabian",
+    "pred": "arabian",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 2559745,
+    "base1": "hummingbird",
+    "pred": "hummingbird",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2560915,
+    "base1": "z",
+    "pred": "z",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2564705,
+    "base1": "bareback",
+    "pred": "bareback",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2568005,
+    "base1": "bone",
+    "pred": "bone",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2608235,
+    "base1": "cow",
+    "pred": "cow",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2630145,
+    "base1": "lion",
+    "pred": "lion",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2635885,
+    "base1": "antarctica",
+    "pred": "antarctica",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2638605,
+    "base1": "adults",
+    "pred": "adults",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2657075,
+    "base1": "keyboard",
+    "pred": "keyboard",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2673435,
+    "base1": "35 mph",
+    "pred": "35 mph",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2688855,
+    "base1": "15 years",
+    "pred": "15 years",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2694175,
+    "base1": "boxer",
+    "pred": "boxer",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2696625,
+    "base1": "seagull",
+    "pred": "seagull",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 2701485,
+    "base1": "tabby",
+    "pred": "tabby",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2715765,
+    "base1": "tree",
+    "pred": "tree",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2725185,
+    "base1": "bridle",
+    "pred": "bridle",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2727135,
+    "base1": "3 days",
+    "pred": "3 days",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2729535,
+    "base1": "11 months",
+    "pred": "11 months",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 2731565,
+    "base1": "2 tons",
+    "pred": "2 tons",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2752195,
+    "base1": "meow",
+    "pred": "meow",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2774985,
+    "base1": "Equus",
+    "pred": "Equus",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 2799945,
+    "base1": "2 years old",
+    "pred": "2",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2822875,
+    "base1": "12",
+    "pred": "12",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2839045,
+    "base1": "female",
+    "pred": "female",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 2842795,
+    "base1": "sparrow",
+    "pred": "sparrow",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 2845355,
+    "base1": "hawk",
+    "pred": "hawk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2846235,
+    "base1": "halloween",
+    "pred": "halloween",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2854185,
+    "base1": "tabby",
+    "pred": "tabby",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 2855995,
+    "base1": "ivory",
+    "pred": "ivory",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2873285,
+    "base1": "dogs sleeping",
+    "pred": "dogs sleeping",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2885795,
+    "base1": "frisbee",
+    "pred": "frisbee",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2889555,
+    "base1": "plate",
+    "pred": "plate",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2909575,
+    "base1": "long",
+    "pred": "long",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2913305,
+    "base1": "long",
+    "pred": "long",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2914125,
+    "base1": "claw",
+    "pred": "claw",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2916645,
+    "base1": "fire hydrant",
+    "pred": "put out fire",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 2926855,
+    "base1": "water",
+    "pred": "water",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2934525,
+    "base1": "australia",
+    "pred": "australia",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2958575,
+    "base1": "ivory",
+    "pred": "ivory",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2969695,
+    "base1": "zebra",
+    "pred": "zebra",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 2970175,
+    "base1": "water",
+    "pred": "water",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3001555,
+    "base1": "sparrow",
+    "pred": "hummingbird",
+    "acc": 0.0,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 3007255,
+    "base1": "bread",
+    "pred": "bread",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3007325,
+    "base1": "tuna",
+    "pred": "tuna",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3014295,
+    "base1": "dog food",
+    "pred": "dog food",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3022605,
+    "base1": "hat",
+    "pred": "hat",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3036535,
+    "base1": "hay",
+    "pred": "hay",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3047605,
+    "base1": "paws",
+    "pred": "paws",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3063835,
+    "base1": "grass",
+    "pred": "grass",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3076585,
+    "base1": "brown",
+    "pred": "brown",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3087645,
+    "base1": "nocturnal",
+    "pred": "nocturnal",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3117895,
+    "base1": "a cat",
+    "pred": "asian",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3123405,
+    "base1": "fall",
+    "pred": "fall",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3144955,
+    "base1": "herbivorous",
+    "pred": "herbivorous",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3145045,
+    "base1": "tabby",
+    "pred": "tabby",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3156685,
+    "base1": "england",
+    "pred": "england",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 3158415,
+    "base1": "22 months",
+    "pred": "22 months",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3164645,
+    "base1": "purple",
+    "pred": "purple",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 3180805,
+    "base1": "brown",
+    "pred": "brown",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3181465,
+    "base1": "palomino",
+    "pred": "palomino",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3185615,
+    "base1": "shepherd",
+    "pred": "shepherd",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3200205,
+    "base1": "shih tzu",
+    "pred": "shih tzu",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3202185,
+    "base1": "eating",
+    "pred": "eating",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 3228585,
+    "base1": "water",
+    "pred": "water",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3232955,
+    "base1": "calf",
+    "pred": "calf",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3245545,
+    "base1": "water",
+    "pred": "water",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3248575,
+    "base1": "tabby",
+    "pred": "tabby",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3250555,
+    "base1": "england",
+    "pred": "england",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3253315,
+    "base1": "feline",
+    "pred": "Felis catus",
+    "acc": 0.6000000000000001,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3282005,
+    "base1": "pitbull",
+    "pred": "pitbull",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3287805,
+    "base1": "black",
+    "pred": "black",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 3291385,
+    "base1": "arabian",
+    "pred": "arabian",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3294945,
+    "base1": "12 feet",
+    "pred": "very tall",
+    "acc": 0.0,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 3296875,
+    "base1": "poodle",
+    "pred": "poodle",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 3300185,
+    "base1": "black and white",
+    "pred": "sparrow",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3312425,
+    "base1": "ice cream",
+    "pred": "ice cream",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 3321595,
+    "base1": "bad",
+    "pred": "bad",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3332865,
+    "base1": "wool",
+    "pred": "wool",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3338085,
+    "base1": "pigeon",
+    "pred": "pigeon",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3346145,
+    "base1": "fence",
+    "pred": "fence",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 3394705,
+    "base1": "lab",
+    "pred": "lab",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3395125,
+    "base1": "tags",
+    "pred": "tags",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3436065,
+    "base1": "guinea fowl",
+    "pred": "guinea fowl",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 3443145,
+    "base1": "to tell people not to",
+    "pred": "warn people",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3447735,
+    "base1": "south",
+    "pred": "south",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3448885,
+    "base1": "horse",
+    "pred": "horse",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3453805,
+    "base1": "high",
+    "pred": "high",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3463345,
+    "base1": "alaska",
+    "pred": "alaska",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3464125,
+    "base1": "grass",
+    "pred": "grass",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3471795,
+    "base1": "Ovis",
+    "pred": "Ovis",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3476305,
+    "base1": "60 years",
+    "pred": "60 years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3494865,
+    "base1": "Dumbo",
+    "pred": "Dumbo",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3496425,
+    "base1": "terrier",
+    "pred": "dachshund",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3497765,
+    "base1": "cat attack",
+    "pred": "cat attack",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3525495,
+    "base1": "Louis Vuitton",
+    "pred": "Louis Vuitton",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3531495,
+    "base1": "cat food",
+    "pred": "cat food",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3532995,
+    "base1": "fast",
+    "pred": "very fast",
+    "acc": 0.0,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 3559055,
+    "base1": "nothing",
+    "pred": "nothing",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3564785,
+    "base1": "memory",
+    "pred": "memory",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3569675,
+    "base1": "india",
+    "pred": "india",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3573545,
+    "base1": "elephant",
+    "pred": "elephant",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3578245,
+    "base1": "duck",
+    "pred": "duck",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3579435,
+    "base1": "herding",
+    "pred": "herding",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3584945,
+    "base1": "stable",
+    "pred": "barn",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3589765,
+    "base1": "tabby",
+    "pred": "tabby",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 3609865,
+    "base1": "calf",
+    "pred": "calf",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3616215,
+    "base1": "bathroom",
+    "pred": "bathroom",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3616935,
+    "base1": "fish",
+    "pred": "fish",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3629415,
+    "base1": "africa",
+    "pred": "africa",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3634315,
+    "base1": "clay",
+    "pred": "clay",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 3662955,
+    "base1": "trunk",
+    "pred": "trunk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3665085,
+    "base1": "polar bear",
+    "pred": "polar bear",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3666115,
+    "base1": "playing",
+    "pred": "playing",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3670825,
+    "base1": "large",
+    "pred": "large",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3678605,
+    "base1": "giraffe",
+    "pred": "giraffe",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3678765,
+    "base1": "seagulls",
+    "pred": "seagulls",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 3678815,
+    "base1": "cub",
+    "pred": "cub",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3681935,
+    "base1": "wiper",
+    "pred": "wiper",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3700435,
+    "base1": "eat",
+    "pred": "eat",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3707015,
+    "base1": "chihuahua",
+    "pred": "chihuahua",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3712565,
+    "base1": "parrot",
+    "pred": "parrot",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3718905,
+    "base1": "kickstand",
+    "pred": "kickstand",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3725015,
+    "base1": "Wool",
+    "pred": "Wool",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3727565,
+    "base1": "parrot",
+    "pred": "cockatiel",
+    "acc": 0.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3729835,
+    "base1": "collar",
+    "pred": "collar",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3732555,
+    "base1": "arizona",
+    "pred": "australia",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3740615,
+    "base1": "black and white",
+    "pred": "black and white",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3745515,
+    "base1": "thrush",
+    "pred": "thrush",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3750155,
+    "base1": "black bear",
+    "pred": "black bear",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3763585,
+    "base1": "horns",
+    "pred": "horns",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3791045,
+    "base1": "milk",
+    "pred": "milk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3795845,
+    "base1": "woolly",
+    "pred": "wool",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3824435,
+    "base1": "transport",
+    "pred": "transport",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3839215,
+    "base1": "pachyderm",
+    "pred": "pachyderm",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3866375,
+    "base1": "bulldog",
+    "pred": "bulldog",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3880095,
+    "base1": "black",
+    "pred": "black",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3880145,
+    "base1": "parakeet",
+    "pred": "parakeet",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3881615,
+    "base1": "clydesdale",
+    "pred": "clydesdale",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3887665,
+    "base1": "kung fu panda",
+    "pred": "kung fu panda",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3887705,
+    "base1": "sky",
+    "pred": "sky",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 3888295,
+    "base1": "petting",
+    "pred": "petting",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3889025,
+    "base1": "cardinal",
+    "pred": "cardinal",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3891295,
+    "base1": "migrating",
+    "pred": "migrating",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 3894005,
+    "base1": "Burger King",
+    "pred": "Burger King",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3894045,
+    "base1": "female",
+    "pred": "female",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3894535,
+    "base1": "tongue",
+    "pred": "tongue",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3898695,
+    "base1": "seagulls",
+    "pred": "seagulls",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3903225,
+    "base1": "tabby",
+    "pred": "tabby",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 3918255,
+    "base1": "ewe",
+    "pred": "ewe",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3922125,
+    "base1": "asian",
+    "pred": "asian",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3931455,
+    "base1": "good",
+    "pred": "good",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3955505,
+    "base1": "halloween",
+    "pred": "halloween",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3962175,
+    "base1": "leash",
+    "pred": "leash",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3965435,
+    "base1": "boston terrier",
+    "pred": "boston terrier",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3965565,
+    "base1": "dog food",
+    "pred": "dog food",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3968635,
+    "base1": "horseback riding",
+    "pred": "horseback riding",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3973095,
+    "base1": "they are plant eaters",
+    "pred": "they are plant eaters",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 3993495,
+    "base1": "pony",
+    "pred": "pony",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3995425,
+    "base1": "grass",
+    "pred": "grass",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 3999215,
+    "base1": "size",
+    "pred": "size",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4004565,
+    "base1": "30 mph",
+    "pred": "30 mph",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4010615,
+    "base1": "side view mirror",
+    "pred": "side mirror",
+    "acc": 1.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4011235,
+    "base1": "leaves",
+    "pred": "leaves",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4016535,
+    "base1": "zebras and warthogs",
+    "pred": "zebras and warthogs",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4034215,
+    "base1": "lab",
+    "pred": "lab",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4038175,
+    "base1": "curiosity",
+    "pred": "curiosity",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4044445,
+    "base1": "africa",
+    "pred": "zoo",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4053065,
+    "base1": "tabby",
+    "pred": "tabby",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4063325,
+    "base1": "ursus",
+    "pred": "ursus",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4066815,
+    "base1": "pitbull",
+    "pred": "pitbull",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4073875,
+    "base1": "heron",
+    "pred": "heron",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4087365,
+    "base1": "siamese",
+    "pred": "siamese",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4092475,
+    "base1": "outside",
+    "pred": "outside",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4093695,
+    "base1": "plants",
+    "pred": "plants",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4101145,
+    "base1": "1200 pounds",
+    "pred": "1200 pounds",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 4118325,
+    "base1": "anger",
+    "pred": "fear",
+    "acc": 1.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4123645,
+    "base1": "shadows",
+    "pred": "Ingmar Bergman",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4146795,
+    "base1": "milk",
+    "pred": "milk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4153605,
+    "base1": "skateboard",
+    "pred": "skateboard",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4159615,
+    "base1": "dog food",
+    "pred": "dog food",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4167655,
+    "base1": "june",
+    "pred": "june",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4169115,
+    "base1": "blinders",
+    "pred": "blinders",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4179465,
+    "base1": "zebra stripes",
+    "pred": "zebra stripes",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4181095,
+    "base1": "0",
+    "pred": "0",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4187995,
+    "base1": "15 years",
+    "pred": "15 years",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 4193715,
+    "base1": "tree",
+    "pred": "tree",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4193865,
+    "base1": "farm",
+    "pred": "farm",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4195605,
+    "base1": "giraffe",
+    "pred": "giraffe",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4200905,
+    "base1": "English",
+    "pred": "English",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 4214575,
+    "base1": "oak",
+    "pred": "oak",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4219025,
+    "base1": "alaska",
+    "pred": "alaska",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4226985,
+    "base1": "drink",
+    "pred": "drink",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4227295,
+    "base1": "stable",
+    "pred": "stable",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4244325,
+    "base1": "husky",
+    "pred": "husky",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4247995,
+    "base1": "wool",
+    "pred": "wool",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4256085,
+    "base1": "sheep",
+    "pred": "sheep",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4259735,
+    "base1": "affection",
+    "pred": "affection",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 4267145,
+    "base1": "calico",
+    "pred": "calico",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4270345,
+    "base1": "windows",
+    "pred": "windows",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4281785,
+    "base1": "Equus quagga",
+    "pred": "Equus quagga",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4293695,
+    "base1": "nothing",
+    "pred": "nothing",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4302385,
+    "base1": "ape",
+    "pred": "ape",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4302545,
+    "base1": "baa",
+    "pred": "baa",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4307885,
+    "base1": "commercial",
+    "pred": "commercial",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4315575,
+    "base1": "zoo",
+    "pred": "zoo",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4318555,
+    "base1": "Arabian",
+    "pred": "Arabian",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4327245,
+    "base1": "zebra",
+    "pred": "zebra",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4327325,
+    "base1": "deer",
+    "pred": "deer",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4327965,
+    "base1": "0",
+    "pred": "0",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4340895,
+    "base1": "ram",
+    "pred": "ram",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4350695,
+    "base1": "collar",
+    "pred": "collar",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4355695,
+    "base1": "zebra",
+    "pred": "zebra",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4357835,
+    "base1": "monkey",
+    "pred": "monkey",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4365515,
+    "base1": "swan",
+    "pred": "swan",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4371265,
+    "base1": "fabric",
+    "pred": "fabric",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4380775,
+    "base1": "farmer",
+    "pred": "farmer",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4386285,
+    "base1": "3000 years",
+    "pred": "3000 years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4387075,
+    "base1": "insect",
+    "pred": "insect",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4390075,
+    "base1": "global warming",
+    "pred": "global warming",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4400005,
+    "base1": "rock",
+    "pred": "rock",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4405005,
+    "base1": "predator",
+    "pred": "predator",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4405295,
+    "base1": "mice",
+    "pred": "mice",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4410835,
+    "base1": "lab",
+    "pred": "lab",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4426615,
+    "base1": "fake",
+    "pred": "fake",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4429685,
+    "base1": "egret",
+    "pred": "egret",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4429795,
+    "base1": "mutton",
+    "pred": "mutton",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4431015,
+    "base1": "rocky",
+    "pred": "rocky",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4444445,
+    "base1": "horseback riding",
+    "pred": "horseback riding",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4469905,
+    "base1": "fish",
+    "pred": "meat",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4482785,
+    "base1": "duck",
+    "pred": "geese",
+    "acc": 1.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4494285,
+    "base1": "brown",
+    "pred": "angus",
+    "acc": 1.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4499815,
+    "base1": "clay",
+    "pred": "clay",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 4511025,
+    "base1": "pasture",
+    "pred": "pasture",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4522635,
+    "base1": "brown bear",
+    "pred": "brown bear",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4535075,
+    "base1": "hats store",
+    "pred": "costume store",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4535205,
+    "base1": "mammals",
+    "pred": "mammals",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4536495,
+    "base1": "savannah",
+    "pred": "savannah",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4541545,
+    "base1": "floral",
+    "pred": "floral",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4541955,
+    "base1": "trunk",
+    "pred": "trunk",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4543145,
+    "base1": "plants",
+    "pred": "vegetation",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4552905,
+    "base1": "elephant",
+    "pred": "elephant",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4566795,
+    "base1": "vegetable",
+    "pred": "leaves",
+    "acc": 0.0,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 4572175,
+    "base1": "asian",
+    "pred": "asian",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 4590645,
+    "base1": "dog",
+    "pred": "dog",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4593965,
+    "base1": "milk",
+    "pred": "milk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4601295,
+    "base1": "cowboy",
+    "pred": "cowboy",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 4609725,
+    "base1": "pond",
+    "pred": "pond",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 4617745,
+    "base1": "13 months",
+    "pred": "13 months",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4617755,
+    "base1": "fur",
+    "pred": "fur",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4624245,
+    "base1": "kitten",
+    "pred": "kitten",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4638655,
+    "base1": "persian",
+    "pred": "persian",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4642515,
+    "base1": "male",
+    "pred": "male",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4648945,
+    "base1": "harness",
+    "pred": "harness",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4658355,
+    "base1": "mule",
+    "pred": "mule",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4665315,
+    "base1": "sparrow",
+    "pred": "sparrow",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4666355,
+    "base1": "holstein",
+    "pred": "holstein",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 4671975,
+    "base1": "backpack",
+    "pred": "backpack",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4675935,
+    "base1": "peacock",
+    "pred": "peacock",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4676755,
+    "base1": "brushing",
+    "pred": "brushing",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4680435,
+    "base1": "fake",
+    "pred": "statue",
+    "acc": 0.6,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4684875,
+    "base1": "basenji",
+    "pred": "basenji",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4686045,
+    "base1": "indian",
+    "pred": "indian",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 4696875,
+    "base1": "hummingbird",
+    "pred": "hummingbird",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4723755,
+    "base1": "motorcycle",
+    "pred": "motorcycle",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4725305,
+    "base1": "hearing",
+    "pred": "hearing",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4727325,
+    "base1": "cowboy",
+    "pred": "cowboy",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 4729245,
+    "base1": "dog food",
+    "pred": "dog food",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4742725,
+    "base1": "excited",
+    "pred": "excited",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4743845,
+    "base1": "12 years",
+    "pred": "12 years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4743885,
+    "base1": "added",
+    "pred": "added",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4745025,
+    "base1": "arctic",
+    "pred": "arctic",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4747625,
+    "base1": "herbivorous",
+    "pred": "herbivorous",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4748815,
+    "base1": "mountain",
+    "pred": "mountain",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4752235,
+    "base1": "standing",
+    "pred": "standing",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4754235,
+    "base1": "female",
+    "pred": "female",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4761905,
+    "base1": "dirt",
+    "pred": "dirt",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4787695,
+    "base1": "1200 beats per minute",
+    "pred": "1200 beats per minute",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4789775,
+    "base1": "dachshund",
+    "pred": "dachshund",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4795865,
+    "base1": "shelf",
+    "pred": "shelf",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 4803455,
+    "base1": "25 years",
+    "pred": "25 years",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4813185,
+    "base1": "very",
+    "pred": "very",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4816285,
+    "base1": "different",
+    "pred": "different",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4825895,
+    "base1": "cat",
+    "pred": "cat",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4830745,
+    "base1": "cat",
+    "pred": "cat",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4838675,
+    "base1": "small",
+    "pred": "small",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4838975,
+    "base1": "arabian",
+    "pred": "arabian",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4851485,
+    "base1": "chain",
+    "pred": "chain",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4860465,
+    "base1": "giraffe",
+    "pred": "giraffe",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4877415,
+    "base1": "scottish terrier",
+    "pred": "scottish terrier",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4882515,
+    "base1": "usa",
+    "pred": "usa",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 4894755,
+    "base1": "lion",
+    "pred": "lion",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4906435,
+    "base1": "6 feet",
+    "pred": "6 feet",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4923495,
+    "base1": "north america",
+    "pred": "north america",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4924075,
+    "base1": "fiber",
+    "pred": "fiber",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4938055,
+    "base1": "18 inches",
+    "pred": "18 inches",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4943285,
+    "base1": "cat food",
+    "pred": "cat food",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4945785,
+    "base1": "flew",
+    "pred": "flew",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4959965,
+    "base1": "claw",
+    "pred": "claw",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4960815,
+    "base1": "hay",
+    "pred": "hay",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4964505,
+    "base1": "to ride",
+    "pred": "to ride",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 4982865,
+    "base1": "dog food",
+    "pred": "dog food",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 4983815,
+    "base1": "seeds",
+    "pred": "seeds",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 4986105,
+    "base1": "camouflage",
+    "pred": "camouflage",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4990075,
+    "base1": "lion",
+    "pred": "lion",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 4995715,
+    "base1": "garfield",
+    "pred": "garfield",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 4999375,
+    "base1": "superstition",
+    "pred": "superstition",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 5004715,
+    "base1": "calico",
+    "pred": "calico",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5006635,
+    "base1": "cool",
+    "pred": "cool",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5010475,
+    "base1": "eating",
+    "pred": "eating",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5011425,
+    "base1": "drinking water",
+    "pred": "drinking",
+    "acc": 1.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5012295,
+    "base1": "nothing",
+    "pred": "nothing",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5013855,
+    "base1": "15 months",
+    "pred": "15 months",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5024195,
+    "base1": "san diego",
+    "pred": "san diego",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5026305,
+    "base1": "tall",
+    "pred": "tall",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5028135,
+    "base1": "striped",
+    "pred": "striped",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5030085,
+    "base1": "bull",
+    "pred": "bull",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5036685,
+    "base1": "plaid",
+    "pred": "plaid",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5039385,
+    "base1": "oak",
+    "pred": "oak",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5039515,
+    "base1": "parrot",
+    "pred": "parrot",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5045165,
+    "base1": "no",
+    "pred": "no",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5045805,
+    "base1": "african",
+    "pred": "giraffe",
+    "acc": 0.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5046905,
+    "base1": "cumulus",
+    "pred": "cumulus",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5049215,
+    "base1": "south",
+    "pred": "south",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5058915,
+    "base1": "calico",
+    "pred": "calico",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5061515,
+    "base1": "dog",
+    "pred": "dog",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5077395,
+    "base1": "crane",
+    "pred": "crane",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5077665,
+    "base1": "seagulls",
+    "pred": "seagulls",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5079185,
+    "base1": "desert",
+    "pred": "desert",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5084405,
+    "base1": "good luck",
+    "pred": "bad luck",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5085865,
+    "base1": "warm",
+    "pred": "warm",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5087315,
+    "base1": "Babar",
+    "pred": "Babar",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5105155,
+    "base1": "stone",
+    "pred": "stone",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 5113985,
+    "base1": "beagle",
+    "pred": "beagle",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5116545,
+    "base1": "zoo",
+    "pred": "zoo",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5121185,
+    "base1": "play",
+    "pred": "friendship",
+    "acc": 0.0,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 5126485,
+    "base1": "20 years",
+    "pred": "20 years",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5131255,
+    "base1": "dog",
+    "pred": "dog",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5150255,
+    "base1": "1",
+    "pred": "1",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 5152475,
+    "base1": "ivory",
+    "pred": "ivory",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5153035,
+    "base1": "arabian",
+    "pred": "arabian",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5161945,
+    "base1": "dog",
+    "pred": "dog",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5163165,
+    "base1": "lion",
+    "pred": "lion",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5167325,
+    "base1": "africa",
+    "pred": "africa",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 5172495,
+    "base1": "shingle",
+    "pred": "gabled",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5173185,
+    "base1": "25 years",
+    "pred": "25 years",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5174545,
+    "base1": "cat",
+    "pred": "cat",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5186045,
+    "base1": "daytime",
+    "pred": "daytime",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5187215,
+    "base1": "8 inches",
+    "pred": "8 inches",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5197165,
+    "base1": "plaid",
+    "pred": "plaid",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 5197285,
+    "base1": "polo",
+    "pred": "polo",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5209335,
+    "base1": "sleep",
+    "pred": "sleep",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5212365,
+    "base1": "forest",
+    "pred": "forest",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 5229095,
+    "base1": "carpet",
+    "pred": "carpet",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5243825,
+    "base1": "beagle",
+    "pred": "beagle",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5246945,
+    "base1": "eating",
+    "pred": "eating",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5256005,
+    "base1": "dirt",
+    "pred": "dirt",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5267065,
+    "base1": "moo",
+    "pred": "moo",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5267215,
+    "base1": "carnivore",
+    "pred": "carnivore",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5280115,
+    "base1": "40 mph",
+    "pred": "40 mph",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5282325,
+    "base1": "giraffe",
+    "pred": "giraffe",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5290045,
+    "base1": "brown",
+    "pred": "brown",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5309135,
+    "base1": "pitbull",
+    "pred": "pitbull",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5315125,
+    "base1": "cow",
+    "pred": "cow",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5319955,
+    "base1": "curiosity",
+    "pred": "curiosity",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5323815,
+    "base1": "canvas",
+    "pred": "canvas",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5324265,
+    "base1": "terrier",
+    "pred": "terrier",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5342525,
+    "base1": "crocs",
+    "pred": "crocs",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5349885,
+    "base1": "zoo",
+    "pred": "zoo",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5358215,
+    "base1": "run fast",
+    "pred": "run",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5361665,
+    "base1": "ranch",
+    "pred": "ranch",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5364005,
+    "base1": "rottweiler",
+    "pred": "rottweiler",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5390675,
+    "base1": "antartica",
+    "pred": "antartica",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5393265,
+    "base1": "calf",
+    "pred": "calf",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5396045,
+    "base1": "lake",
+    "pred": "lake",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5397915,
+    "base1": "pigeons",
+    "pred": "pigeons",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5414855,
+    "base1": "ivory",
+    "pred": "ivory",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5422055,
+    "base1": "pigeon",
+    "pred": "pigeon",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5426765,
+    "base1": "arabian",
+    "pred": "arabian",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 5445905,
+    "base1": "kitten",
+    "pred": "kitten",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5451555,
+    "base1": "saddle",
+    "pred": "saddle",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5461645,
+    "base1": "herbivores",
+    "pred": "herbivores",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5461715,
+    "base1": "play",
+    "pred": "play",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 5463785,
+    "base1": "jumped",
+    "pred": "jumped",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5465845,
+    "base1": "chain link",
+    "pred": "chain link",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5475195,
+    "base1": "brown",
+    "pred": "brown",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 5491825,
+    "base1": "ivory",
+    "pred": "ivory",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 5518615,
+    "base1": "forest",
+    "pred": "forest",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5535495,
+    "base1": "forest",
+    "pred": "forest",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 5537215,
+    "base1": "pitbull",
+    "pred": "pitbull",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5537905,
+    "base1": "crows",
+    "pred": "crows",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 5542915,
+    "base1": "kitten",
+    "pred": "kitten",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5565055,
+    "base1": "swim",
+    "pred": "swim",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5567585,
+    "base1": "forest",
+    "pred": "forest",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5582535,
+    "base1": "longhorn",
+    "pred": "longhorn",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5582536,
+    "base1": "texas",
+    "pred": "texas",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5612085,
+    "base1": "sitting down",
+    "pred": "sitting down",
+    "acc": 0.6,
+    "base1_acc": 0.6
+  },
+  {
+    "question_id": 5613935,
+    "base1": "calico",
+    "pred": "calico",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 5633815,
+    "base1": "cold",
+    "pred": "cold",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5642805,
+    "base1": "collar",
+    "pred": "collar",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5645635,
+    "base1": "rockies",
+    "pred": "rockies",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5657425,
+    "base1": "sheep yes",
+    "pred": "sheep yes",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5659625,
+    "base1": "bronze",
+    "pred": "bronze",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5665385,
+    "base1": "africa and asia",
+    "pred": "africa and asia",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5667295,
+    "base1": "eagle",
+    "pred": "eagle",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5673835,
+    "base1": "pelican",
+    "pred": "pelican",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5682705,
+    "base1": "25 years",
+    "pred": "25 years",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5690705,
+    "base1": "equus burchelli",
+    "pred": "Equus quagga",
+    "acc": 1.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5697035,
+    "base1": "plants",
+    "pred": "plants",
+    "acc": 0.6000000000000001,
+    "base1_acc": 0.6000000000000001
+  },
+  {
+    "question_id": 5705945,
+    "base1": "african",
+    "pred": "african",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5706645,
+    "base1": "shoes",
+    "pred": "shoes",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5710345,
+    "base1": "hereford",
+    "pred": "hereford",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5719445,
+    "base1": "grass",
+    "pred": "grass",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5725745,
+    "base1": "pond",
+    "pred": "pond",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5728255,
+    "base1": "edward h奔腾",
+    "pred": "edward jones",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5734555,
+    "base1": "1",
+    "pred": "1",
+    "acc": 0.5999999999999999,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 5742565,
+    "base1": "hawk",
+    "pred": "hawk",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5759115,
+    "base1": "cat food",
+    "pred": "cat food",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5759575,
+    "base1": "greyhound",
+    "pred": "greyhound",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5772515,
+    "base1": "farm",
+    "pred": "farm",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5775245,
+    "base1": "18 feet",
+    "pred": "18 feet",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5787035,
+    "base1": "grass",
+    "pred": "grass",
+    "acc": 0.0,
+    "base1_acc": 0.0
+  },
+  {
+    "question_id": 5802555,
+    "base1": "lab",
+    "pred": "great dane",
+    "acc": 0.6,
+    "base1_acc": 0.5999999999999999
+  },
+  {
+    "question_id": 5803905,
+    "base1": "global warming",
+    "pred": "global warming",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5814225,
+    "base1": "beef",
+    "pred": "beef",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5816545,
+    "base1": "ewe",
+    "pred": "ewe",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5817025,
+    "base1": "cardinal",
+    "pred": "cardinal",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  },
+  {
+    "question_id": 5817265,
+    "base1": "walking",
+    "pred": "walking",
+    "acc": 1.0,
+    "base1_acc": 1.0
+  }
+]

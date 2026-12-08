@@ -1,0 +1,16 @@
+{
+  "adv2": {
+    "lam": 0.0,
+    "agg": "mean",
+    "dev_acc": 76.0,
+    "acc": 64.88,
+    "base1_acc": 64.9,
+    "candidate_oracle": 86.12,
+    "changed": {
+      "n": 64,
+      "better": 16,
+      "worse": 18
+    },
+    "val_acc_lambda0": 64.88
+  }
+}

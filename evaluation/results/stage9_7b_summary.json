@@ -1,0 +1,81 @@
+{
+  "best_config": {
+    "name": "cf_k1",
+    "source": "adv1",
+    "prompt": {
+      "layout": "context_first",
+      "guard": true,
+      "max_contexts": 1
+    }
+  },
+  "dev100": {
+    "base1": {
+      "acc": 71.2,
+      "long_rate": 1.0
+    },
+    "cf_k1": {
+      "acc": 42.4,
+      "long_rate": 24.0
+    },
+    "cf_k3": {
+      "acc": 36.2,
+      "long_rate": 30.0
+    },
+    "adv2_cf_k1": {
+      "acc": 39.8,
+      "long_rate": 28.0
+    },
+    "adv2_cf_k3": {
+      "acc": 37.0,
+      "long_rate": 32.0
+    }
+  },
+  "val": {
+    "base1": {
+      "acc": 64.9,
+      "long_rate": 0.5
+    },
+    "adv1": {
+      "acc": 44.78,
+      "long_rate": 17.3
+    },
+    "adv2": {
+      "acc": 44.22,
+      "long_rate": 17.9
+    }
+  },
+  "gating": {
+    "adv1": {
+      "policy": {
+        "key": "answer_logprob_mean",
+        "tau": -1.01913,
+        "fallback_long": false,
+        "dev_acc": 71.6,
+        "dev_base1_acc": 71.2,
+        "dev_rag_acc": 42.4,
+        "dev_rag_share": 6.0
+      },
+      "acc": 63.25,
+      "base1_acc": 64.9,
+      "rag_acc": 44.78,
+      "oracle_acc": 69.61,
+      "rag_share": 6.9
+    },
+    "adv2": {
+      "policy": {
+        "key": "answer_prob_first",
+        "tau": 0.20764,
+        "fallback_long": false,
+        "dev_acc": 71.2,
+        "dev_base1_acc": 71.2,
+        "dev_rag_acc": 39.8,
+        "dev_rag_share": 2.0
+      },
+      "acc": 64.17,
+      "base1_acc": 64.9,
+      "rag_acc": 44.22,
+      "oracle_acc": 69.0,
+      "rag_share": 5.0
+    }
+  }
+}

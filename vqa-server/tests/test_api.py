@@ -32,6 +32,8 @@ def png_bytes() -> bytes:
 def client(monkeypatch):
     """Bật server ở chế độ mock. "with" để chạy lifespan (nạp VLM giả)."""
     monkeypatch.setenv("VQA_MOCK", "true")
+    # Cố định style prompt khi test, không phụ thuộc VQA_PROMPT_STYLE trong .env của từng máy
+    monkeypatch.setenv("VQA_PROMPT_STYLE", "plan")
     with TestClient(main.app) as c:
         yield c
 

@@ -1,0 +1,105 @@
+{
+  "best_config": {
+    "name": "adv2_cf_k1",
+    "source": "adv2",
+    "prompt": {
+      "layout": "context_first",
+      "guard": true,
+      "max_contexts": 1
+    }
+  },
+  "dev100": {
+    "base1": {
+      "acc": 63.0,
+      "long_rate": 0.0
+    },
+    "old_k5": {
+      "acc": 33.2,
+      "long_rate": 21.0
+    },
+    "cf_k1": {
+      "acc": 56.0,
+      "long_rate": 2.0
+    },
+    "cf_k2": {
+      "acc": 53.4,
+      "long_rate": 4.0
+    },
+    "cf_k3": {
+      "acc": 55.2,
+      "long_rate": 5.0
+    },
+    "cf_k5": {
+      "acc": 50.0,
+      "long_rate": 8.0
+    },
+    "cf_k3_noguard": {
+      "acc": 53.8,
+      "long_rate": 3.0
+    },
+    "cf_k3_notitle": {
+      "acc": 56.2,
+      "long_rate": 5.0
+    },
+    "cf_k3_w100": {
+      "acc": 54.8,
+      "long_rate": 3.0
+    },
+    "adv2_cf_k1": {
+      "acc": 58.2,
+      "long_rate": 4.0
+    },
+    "adv2_cf_k3": {
+      "acc": 53.0,
+      "long_rate": 7.0
+    }
+  },
+  "val": {
+    "base1": {
+      "acc": 60.69,
+      "long_rate": 1.0
+    },
+    "adv1": {
+      "acc": 50.93,
+      "long_rate": 3.9
+    },
+    "adv2": {
+      "acc": 49.58,
+      "long_rate": 3.6
+    }
+  },
+  "gating": {
+    "adv1": {
+      "policy": {
+        "key": "answer_prob_first",
+        "tau": 0.1827,
+        "fallback_long": false,
+        "dev_acc": 64.0,
+        "dev_base1_acc": 63.0,
+        "dev_rag_acc": 56.0,
+        "dev_rag_share": 11.0
+      },
+      "acc": 59.59,
+      "base1_acc": 60.69,
+      "rag_acc": 50.93,
+      "oracle_acc": 65.9,
+      "rag_share": 10.9
+    },
+    "adv2": {
+      "policy": {
+        "key": "answer_logprob_mean",
+        "tau": -0.45654,
+        "fallback_long": true,
+        "dev_acc": 65.8,
+        "dev_base1_acc": 63.0,
+        "dev_rag_acc": 58.2,
+        "dev_rag_share": 53.0
+      },
+      "acc": 56.37,
+      "base1_acc": 60.69,
+      "rag_acc": 49.58,
+      "oracle_acc": 65.16,
+      "rag_share": 42.8
+    }
+  }
+}
