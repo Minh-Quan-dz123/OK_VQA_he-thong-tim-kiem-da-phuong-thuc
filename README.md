@@ -255,6 +255,64 @@ OK_VQA_he-thong-tim-kiem-da-phuong-thuc/
 Mỗi thành phần có README riêng với hướng dẫn chi tiết: `hyde-server/README.md`,
 `retrieval-service/README.md`, `vqa-server/README.md`, `demo/README.md`.
 
+### 5.0. Cài đặt
+
+#### Cần chuẩn bị
+
+| Phần mềm | Dùng để |
+|---|---|
+| **Python 3.11** | Chạy toàn bộ code |
+| **JDK 21** (đặt biến môi trường `JAVA_HOME`) | Tìm kiếm BM25 (Pyserini chạy trên Java) |
+| **Docker Desktop** | Chạy PostgreSQL và Qdrant |
+| **Tài khoản Kaggle** | Chạy model trên GPU khi demo |
+| **Thư mục `data/`** | Dữ liệu, chỉ mục, kết quả đã chạy. Không có trong git vì rất nặng |
+
+#### Các bước cài đặt
+
+Mở PowerShell ở thư mục gốc của dự án, chạy lần lượt **từng lệnh một**.
+
+**Bước 1. Đặt dữ liệu vào đúng chỗ**
+Tải dữ liệu data: https://drive.google.com/drive/folders/1Q0qZu-GDrQFO-8HpaUjXOLpttEdeH5zZ?hl=vi
+Thêm thư mục `data/` vào thư mục gốc dự án, sao cho có đường dẫn `data/processed/`, `data/indexes/`, `data/kaggle/`.
+
+**Bước 2. Tạo môi trường Python cho phần truy hồi**
+
+```powershell
+py -3.11 -m venv data-indexing\.venv
+.\data-indexing\.venv\Scripts\Activate.ps1
+pip install -r data-indexing/requirements.txt -r retrieval-service/requirements.txt
+```
+
+**Bước 3. Bật Docker và nạp dữ liệu vào PostgreSQL + Qdrant** (chỉ làm một lần)
+
+Mở Docker Desktop, đợi hiện "Engine running", rồi chạy (vẫn trong môi trường của bước 2):
+
+```powershell
+docker compose up -d
+python data-indexing/src/database.py
+python data-indexing/src/import_dense_vectors.py
+python data-indexing/src/validate_indexes.py
+```
+
+Lệnh cuối kiểm tra PostgreSQL, Lucene và Qdrant có cùng số đoạn văn. Báo khớp là xong.
+
+**Bước 4. Tạo môi trường Python cho giao diện demo**
+
+```powershell
+deactivate
+py -3.11 -m venv demo\.venv
+.\demo\.venv\Scripts\Activate.ps1
+pip install -r demo/requirements.txt
+```
+
+**Bước 5. Kiểm tra**
+
+```powershell
+python -m pytest evaluation/tests demo/tests -q
+```
+
+Tất cả test báo `passed` là cài đặt thành công. Để chạy demo, xem mục 5.3.
+
 ### 5.1. Hạ tầng
 
 ```powershell
